@@ -1,0 +1,17 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+logging:
+  level:
+    root: WARN
+    com.epitech.cryptoviz_backend: INFO
+    org.apache.kafka: WARN
+    org.springframework: WARN
+    org.mongodb: WARN
+    org.mongodb.driver: WARN
+
+server:
+  forward-headers-strategy: framework
+

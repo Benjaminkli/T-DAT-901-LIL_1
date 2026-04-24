@@ -1,0 +1,587 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`PolarityChart Component Snapshot Tests should match snapshot with negative polarity 1`] = `
+<div>
+  <div
+    class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+    data-slot="card"
+  >
+    <div
+      class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+      data-slot="card-header"
+    >
+      <div
+        class="leading-none font-semibold flex items-center gap-2"
+        data-slot="card-title"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-trending-down w-5 h-5 text-red-600"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M16 17h6v-6"
+          />
+          <path
+            d="m22 17-8.5-8.5-5 5L2 7"
+          />
+        </svg>
+        Market Polarity Analysis
+      </div>
+      <div
+        class="text-muted-foreground text-sm"
+        data-slot="card-description"
+      >
+        Overall sentiment polarity across analyzed articles
+      </div>
+    </div>
+    <div
+      class="px-6"
+      data-slot="card-content"
+    >
+      <div
+        class="space-y-6"
+      >
+        <div
+          class="text-center p-4 bg-muted rounded-lg"
+        >
+          <div
+            class="text-sm font-medium text-muted-foreground mb-1"
+          >
+            Net Polarity Score
+          </div>
+          <div
+            class="text-3xl font-bold text-red-600"
+          >
+            -20.00
+            %
+          </div>
+          <div
+            class="text-xs text-muted-foreground mt-1"
+          >
+            Bearish Market
+          </div>
+        </div>
+        <div
+          data-testid="chart-container"
+        >
+          <div
+            data-testid="bar-chart"
+          >
+            <div
+              data-testid="cartesian-grid"
+            />
+            <div
+              data-testid="x-axis"
+            />
+            <div
+              data-testid="chart-tooltip"
+            />
+            <div
+              data-testid="bar"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="flex items-center px-6 [.border-t]:pt-6 flex-col gap-2 text-sm"
+      data-slot="card-footer"
+    >
+      <div
+        class="grid grid-cols-2 gap-4 w-full"
+      >
+        <div
+          class="space-y-2"
+        >
+          <div
+            class="flex items-center justify-between"
+          >
+            <span
+              class="text-sm font-medium text-green-600"
+            >
+              Positive
+            </span>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-trending-up w-4 h-4 text-green-600"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 7h6v6"
+              />
+              <path
+                d="m22 7-8.5 8.5-5-5L2 17"
+              />
+            </svg>
+          </div>
+          <div
+            class="text-2xl font-bold"
+          >
+            25.00
+            %
+          </div>
+          <div
+            class="text-xs text-muted-foreground"
+          >
+            200
+             articles
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <div
+            class="flex items-center justify-between"
+          >
+            <span
+              class="text-sm font-medium text-red-600"
+            >
+              Negative
+            </span>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-trending-down w-4 h-4 text-red-600"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 17h6v-6"
+              />
+              <path
+                d="m22 17-8.5-8.5-5 5L2 7"
+              />
+            </svg>
+          </div>
+          <div
+            class="text-2xl font-bold"
+          >
+            45.00
+            %
+          </div>
+          <div
+            class="text-xs text-muted-foreground"
+          >
+            700
+             articles
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`PolarityChart Component Snapshot Tests should match snapshot with neutral polarity 1`] = `
+<div>
+  <div
+    class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+    data-slot="card"
+  >
+    <div
+      class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+      data-slot="card-header"
+    >
+      <div
+        class="leading-none font-semibold flex items-center gap-2"
+        data-slot="card-title"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-trending-down w-5 h-5 text-red-600"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M16 17h6v-6"
+          />
+          <path
+            d="m22 17-8.5-8.5-5 5L2 7"
+          />
+        </svg>
+        Market Polarity Analysis
+      </div>
+      <div
+        class="text-muted-foreground text-sm"
+        data-slot="card-description"
+      >
+        Overall sentiment polarity across analyzed articles
+      </div>
+    </div>
+    <div
+      class="px-6"
+      data-slot="card-content"
+    >
+      <div
+        class="space-y-6"
+      >
+        <div
+          class="text-center p-4 bg-muted rounded-lg"
+        >
+          <div
+            class="text-sm font-medium text-muted-foreground mb-1"
+          >
+            Net Polarity Score
+          </div>
+          <div
+            class="text-3xl font-bold text-red-600"
+          >
+            0.00
+            %
+          </div>
+          <div
+            class="text-xs text-muted-foreground mt-1"
+          >
+            Bearish Market
+          </div>
+        </div>
+        <div
+          data-testid="chart-container"
+        >
+          <div
+            data-testid="bar-chart"
+          >
+            <div
+              data-testid="cartesian-grid"
+            />
+            <div
+              data-testid="x-axis"
+            />
+            <div
+              data-testid="chart-tooltip"
+            />
+            <div
+              data-testid="bar"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="flex items-center px-6 [.border-t]:pt-6 flex-col gap-2 text-sm"
+      data-slot="card-footer"
+    >
+      <div
+        class="grid grid-cols-2 gap-4 w-full"
+      >
+        <div
+          class="space-y-2"
+        >
+          <div
+            class="flex items-center justify-between"
+          >
+            <span
+              class="text-sm font-medium text-green-600"
+            >
+              Positive
+            </span>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-trending-up w-4 h-4 text-green-600"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 7h6v6"
+              />
+              <path
+                d="m22 7-8.5 8.5-5-5L2 17"
+              />
+            </svg>
+          </div>
+          <div
+            class="text-2xl font-bold"
+          >
+            50.00
+            %
+          </div>
+          <div
+            class="text-xs text-muted-foreground"
+          >
+            500
+             articles
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <div
+            class="flex items-center justify-between"
+          >
+            <span
+              class="text-sm font-medium text-red-600"
+            >
+              Negative
+            </span>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-trending-down w-4 h-4 text-red-600"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 17h6v-6"
+              />
+              <path
+                d="m22 17-8.5-8.5-5 5L2 7"
+              />
+            </svg>
+          </div>
+          <div
+            class="text-2xl font-bold"
+          >
+            50.00
+            %
+          </div>
+          <div
+            class="text-xs text-muted-foreground"
+          >
+            500
+             articles
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`PolarityChart Component Snapshot Tests should match snapshot with positive polarity 1`] = `
+<div>
+  <div
+    class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+    data-slot="card"
+  >
+    <div
+      class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+      data-slot="card-header"
+    >
+      <div
+        class="leading-none font-semibold flex items-center gap-2"
+        data-slot="card-title"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-trending-up w-5 h-5 text-green-600"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M16 7h6v6"
+          />
+          <path
+            d="m22 7-8.5 8.5-5-5L2 17"
+          />
+        </svg>
+        Market Polarity Analysis
+      </div>
+      <div
+        class="text-muted-foreground text-sm"
+        data-slot="card-description"
+      >
+        Overall sentiment polarity across analyzed articles
+      </div>
+    </div>
+    <div
+      class="px-6"
+      data-slot="card-content"
+    >
+      <div
+        class="space-y-6"
+      >
+        <div
+          class="text-center p-4 bg-muted rounded-lg"
+        >
+          <div
+            class="text-sm font-medium text-muted-foreground mb-1"
+          >
+            Net Polarity Score
+          </div>
+          <div
+            class="text-3xl font-bold text-green-600"
+          >
+            +
+            30.00
+            %
+          </div>
+          <div
+            class="text-xs text-muted-foreground mt-1"
+          >
+            Bullish Market
+          </div>
+        </div>
+        <div
+          data-testid="chart-container"
+        >
+          <div
+            data-testid="bar-chart"
+          >
+            <div
+              data-testid="cartesian-grid"
+            />
+            <div
+              data-testid="x-axis"
+            />
+            <div
+              data-testid="chart-tooltip"
+            />
+            <div
+              data-testid="bar"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="flex items-center px-6 [.border-t]:pt-6 flex-col gap-2 text-sm"
+      data-slot="card-footer"
+    >
+      <div
+        class="grid grid-cols-2 gap-4 w-full"
+      >
+        <div
+          class="space-y-2"
+        >
+          <div
+            class="flex items-center justify-between"
+          >
+            <span
+              class="text-sm font-medium text-green-600"
+            >
+              Positive
+            </span>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-trending-up w-4 h-4 text-green-600"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 7h6v6"
+              />
+              <path
+                d="m22 7-8.5 8.5-5-5L2 17"
+              />
+            </svg>
+          </div>
+          <div
+            class="text-2xl font-bold"
+          >
+            65.00
+            %
+          </div>
+          <div
+            class="text-xs text-muted-foreground"
+          >
+            600
+             articles
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <div
+            class="flex items-center justify-between"
+          >
+            <span
+              class="text-sm font-medium text-red-600"
+            >
+              Negative
+            </span>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-trending-down w-4 h-4 text-red-600"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 17h6v-6"
+              />
+              <path
+                d="m22 17-8.5-8.5-5 5L2 7"
+              />
+            </svg>
+          </div>
+          <div
+            class="text-2xl font-bold"
+          >
+            35.00
+            %
+          </div>
+          <div
+            class="text-xs text-muted-foreground"
+          >
+            250
+             articles
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

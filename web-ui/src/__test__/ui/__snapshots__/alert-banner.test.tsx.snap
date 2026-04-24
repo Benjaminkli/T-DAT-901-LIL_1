@@ -1,0 +1,5 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AlertBanner Component Snapshot Testing should match snapshot with alert 1`] = `<div />`;
+
+exports[`AlertBanner Component Snapshot Testing should match snapshot with no alerts 1`] = `<div />`;

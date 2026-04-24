@@ -1,0 +1,83 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "create-market-data-collection",
+        "author": "binance-scraper",
+        "comment": "Create market_data collection for Binance kline data with performance indexes",
+        "changes": [
+          {
+            "createCollection": {
+              "collectionName": "market_data"
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_data",
+              "keys": {
+                "$rawJson": {
+                  "symbol": 1,
+                  "timestamp": -1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "symbol_timestamp_idx",
+                  "background": true
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_data",
+              "keys": {
+                "$rawJson": {
+                  "timestamp": -1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "timestamp_idx",
+                  "background": true
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_data",
+              "keys": {
+                "$rawJson": {
+                  "symbol": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "symbol_idx",
+                  "background": true
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_data",
+              "keys": {
+                "$rawJson": {
+                  "created_at": -1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "created_at_idx",
+                  "background": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

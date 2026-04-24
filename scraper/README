@@ -1,0 +1,34 @@
+# Scraper
+
+Ce projet est un scraper développé en Rust. Il permet de collecter automatiquement des données depuis plusieurs sites web pour faciliter l'analyse et l'agrégation d'informations.
+
+## Fonctionnalités
+
+- Récupération automatisée de données depuis plusieurs sources.
+- Traitement et sauvegarde des données extraites.
+- Extensible pour ajouter de nouveaux sites facilement.
+
+## Sites pris en charge
+
+- [DeskCoin](https://deskcoin.com/)
+- [CoinTelegraph](https://cointelegraph.com/)
+- [Bitcoin Magazine](https://bitcoinmagazine.com/)
+- [CryptoSlate](https://cryptoslate.com/)
+- [The Block](https://www.theblock.co/)
+- [Decrypt](https://decrypt.co/)
+- [NewsBTC](https://www.newsbtc.com/)
+
+## Prérequis
+
+- [Rust](https://www.rust-lang.org/tools/install) installé sur votre machine.
+- [Librdkafka](https://github.com/confluentinc/librdkafka) pour la gestion de Kafka.
+
+## Installation
+
+Clonez le dépôt et placez-vous dans le dossier du projet :
+
+## debug
+
+```bash
+cargo run --bin debug_scraper
+```

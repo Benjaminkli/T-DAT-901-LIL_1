@@ -1,0 +1,146 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "create-articles-collection",
+        "author": "azoulux",
+        "comment": "Create articles collection with essential indexes",
+        "changes": [
+          { "createCollection": { "collectionName": "articles" } },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": { "$rawJson": { "articleId": 1 } },
+              "options": { "$rawJson": { "unique": true, "name": "articleId_unique" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": { "$rawJson": { "publishedAt": 1 } },
+              "options": { "$rawJson": { "name": "publishedAt_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": { "$rawJson": { "source": 1 } },
+              "options": { "$rawJson": { "name": "source_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": { "$rawJson": { "contentHash": 1 } },
+              "options": { "$rawJson": { "name": "contentHash_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": { "$rawJson": { "fetchedAt": 1 } },
+              "options": { "$rawJson": { "name": "fetchedAt_idx" } }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "create-alerts-collection",
+        "author": "azoulux",
+        "comment": "Create alerts collection with indexes",
+        "changes": [
+          { "createCollection": { "collectionName": "alerts" } },
+          {
+            "createIndex": {
+              "collectionName": "alerts",
+              "keys": { "$rawJson": { "alertId": 1 } },
+              "options": { "$rawJson": { "unique": true, "name": "alertId_unique" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "alerts",
+              "keys": { "$rawJson": { "sourceAnalysisId": 1 } },
+              "options": { "$rawJson": { "name": "sourceAnalysisId_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "alerts",
+              "keys": { "$rawJson": { "sourceArticleId": 1 } },
+              "options": { "$rawJson": { "name": "sourceArticleId_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "alerts",
+              "keys": { "$rawJson": { "urgencyLevel": 1 } },
+              "options": { "$rawJson": { "name": "urgencyLevel_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "alerts",
+              "keys": { "$rawJson": { "sentiment": 1 } },
+              "options": { "$rawJson": { "name": "sentiment_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "alerts",
+              "keys": { "$rawJson": { "timestamp": 1 } },
+              "options": { "$rawJson": { "name": "timestamp_idx" } }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "create-analysis-collection",
+        "author": "azoulux",
+        "comment": "Create analysis collection with indexes",
+        "changes": [
+          { "createCollection": { "collectionName": "analysis" } },
+          {
+            "createIndex": {
+              "collectionName": "analysis",
+              "keys": { "$rawJson": { "analysisId": 1 } },
+              "options": { "$rawJson": { "unique": true, "name": "analysisId_unique" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "analysis",
+              "keys": { "$rawJson": { "articleId": 1 } },
+              "options": { "$rawJson": { "name": "articleId_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "analysis",
+              "keys": { "$rawJson": { "timestamp": 1 } },
+              "options": { "$rawJson": { "name": "timestamp_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "analysis",
+              "keys": { "$rawJson": { "sentiment.overallSentiment": 1 } },
+              "options": { "$rawJson": { "name": "overallSentiment_idx" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "analysis",
+              "keys": { "$rawJson": { "risk.riskScore": 1 } },
+              "options": { "$rawJson": { "name": "riskScore_idx" } }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

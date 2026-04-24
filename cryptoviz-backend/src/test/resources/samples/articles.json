@@ -1,0 +1,115 @@
+[
+  {
+    "id": "673707d1e2b8a94f5c123456",
+    "articleId": "article-btc-surge-2024-001",
+    "source": "CoinTelegraph",
+    "canonicalUrl": "https://cointelegraph.com/bitcoin-surge-analysis-2024",
+    "url": "https://cointelegraph.com/news/bitcoin-surge-analysis-2024",
+    "title": "Bitcoin Surges Past $50,000 as Institutional Interest Grows",
+    "summary": "Bitcoin reaches new heights driven by institutional adoption and positive market sentiment.",
+    "content": "Bitcoin has surged past the $50,000 mark for the first time in months, driven by renewed institutional interest and positive regulatory developments. Major financial institutions have announced plans to expand their cryptocurrency offerings, while several countries are moving towards clearer regulatory frameworks. Market analysts predict continued growth as institutional adoption accelerates.",
+    "authors": ["John Smith", "Sarah Johnson"],
+    "categories": ["Bitcoin", "Market Analysis"],
+    "tags": ["BTC", "institutional", "price", "surge"],
+    "tickers": ["BTC", "USDT"],
+    "images": ["https://example.com/btc-chart-1.jpg"],
+    "publishedAt": 1731657600000,
+    "fetchedAt": 1731660000000,
+    "contentHash": "abc123def456",
+    "metadata": {
+      "readTime": "5 min",
+      "difficulty": "intermediate"
+    }
+  },
+  {
+    "id": "673707d1e2b8a94f5c123457",
+    "articleId": "article-eth-upgrade-2024-002",
+    "source": "CryptoNews",
+    "canonicalUrl": "https://cryptonews.com/ethereum-upgrade-impact",
+    "url": "https://cryptonews.com/news/ethereum-upgrade-impact-2024",
+    "title": "Ethereum Network Upgrade Shows Promising Results",
+    "summary": "Latest Ethereum upgrade demonstrates significant improvements in transaction speed and cost reduction.",
+    "content": "The recent Ethereum network upgrade has delivered on its promises, with transaction speeds improving by 40% and gas fees dropping by an average of 30%. Developers and users are praising the improvements, which have made the network more accessible for everyday transactions. The upgrade represents a major step forward in Ethereum's roadmap towards full scalability.",
+    "authors": ["Michael Chen"],
+    "categories": ["Ethereum", "Technology"],
+    "tags": ["ETH", "upgrade", "scalability", "gas fees"],
+    "tickers": ["ETH"],
+    "images": ["https://example.com/eth-network.jpg", "https://example.com/eth-chart.jpg"],
+    "publishedAt": 1731571200000,
+    "fetchedAt": 1731574800000,
+    "contentHash": "def789ghi012",
+    "metadata": {
+      "readTime": "8 min",
+      "difficulty": "advanced"
+    }
+  },
+  {
+    "id": "673707d1e2b8a94f5c123458",
+    "articleId": "article-defi-warning-2024-003",
+    "source": "DeFiPulse",
+    "canonicalUrl": "https://defipulse.com/security-warning-2024",
+    "url": "https://defipulse.com/news/defi-security-warning",
+    "title": "Security Experts Warn of Rising DeFi Vulnerabilities",
+    "summary": "Cybersecurity researchers identify critical vulnerabilities in popular DeFi protocols.",
+    "content": "Security researchers have identified several critical vulnerabilities in major DeFi protocols that could potentially expose user funds to risk. The vulnerabilities affect smart contracts across multiple platforms, with estimated exposure reaching hundreds of millions of dollars. Protocol developers are working urgently to patch the issues, and users are advised to exercise caution and follow security best practices.",
+    "authors": ["Lisa Anderson", "Robert Martinez"],
+    "categories": ["DeFi", "Security"],
+    "tags": ["defi", "security", "vulnerability", "warning"],
+    "tickers": ["UNI", "AAVE", "COMP"],
+    "images": ["https://example.com/security-warning.jpg"],
+    "publishedAt": 1731484800000,
+    "fetchedAt": 1731488400000,
+    "contentHash": "ghi345jkl678",
+    "metadata": {
+      "readTime": "6 min",
+      "difficulty": "intermediate",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": "673707d1e2b8a94f5c123459",
+    "articleId": "article-altcoins-rally-2024-004",
+    "source": "CoinDesk",
+    "canonicalUrl": "https://coindesk.com/altcoin-rally-analysis",
+    "url": "https://coindesk.com/markets/altcoin-rally-2024",
+    "title": "Altcoins Rally as Market Sentiment Improves",
+    "summary": "Alternative cryptocurrencies see significant gains following positive market developments.",
+    "content": "Alternative cryptocurrencies are experiencing a strong rally, with many tokens posting double-digit gains. Solana leads the charge with a 25% increase, while Cardano and Polkadot also show impressive performance. The rally comes amid improving market sentiment and increased trading volumes across major exchanges. Analysts attribute the surge to a combination of technical breakouts and fundamental improvements in the underlying projects.",
+    "authors": ["David Wilson"],
+    "categories": ["Altcoins", "Market Analysis"],
+    "tags": ["SOL", "ADA", "DOT", "rally", "market"],
+    "tickers": ["SOL", "ADA", "DOT", "AVAX"],
+    "images": ["https://example.com/altcoins-chart.jpg"],
+    "publishedAt": 1731398400000,
+    "fetchedAt": 1731402000000,
+    "contentHash": "jkl901mno234",
+    "metadata": {
+      "readTime": "4 min",
+      "difficulty": "beginner"
+    }
+  },
+  {
+    "id": "673707d1e2b8a94f5c123460",
+    "articleId": "article-regulation-update-2024-005",
+    "source": "CoinTelegraph",
+    "canonicalUrl": "https://cointelegraph.com/regulation-framework-2024",
+    "url": "https://cointelegraph.com/news/crypto-regulation-framework",
+    "title": "New Regulatory Framework Provides Clarity for Crypto Industry",
+    "summary": "Government announces comprehensive regulatory framework for cryptocurrency markets.",
+    "content": "In a landmark decision, regulators have unveiled a comprehensive framework for cryptocurrency regulation that provides much-needed clarity for the industry. The new rules establish clear guidelines for exchanges, custody services, and token issuers, while maintaining innovation-friendly policies. Industry leaders have welcomed the announcement, calling it a positive step towards mainstream adoption. The framework is expected to come into effect within six months, giving businesses time to ensure compliance.",
+    "authors": ["Emma Thompson", "James Lee"],
+    "categories": ["Regulation", "Policy"],
+    "tags": ["regulation", "compliance", "framework", "policy"],
+    "tickers": ["BTC", "ETH"],
+    "images": ["https://example.com/regulation.jpg"],
+    "publishedAt": 1731312000000,
+    "fetchedAt": 1731315600000,
+    "contentHash": "mno567pqr890",
+    "metadata": {
+      "readTime": "10 min",
+      "difficulty": "advanced",
+      "category": "regulatory"
+    }
+  }
+]
+

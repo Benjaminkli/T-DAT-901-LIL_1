@@ -1,0 +1,182 @@
+asyncapi: 2.6.0
+info:
+  title: CryptoViz WebSocket API
+  version: 1.0.0
+  description: |
+    WebSocket STOMP API for real-time crypto analysis, alerts, metrics, and articles.
+servers:
+  production:
+    url: wss://api.cryptoviz-bryan-ferrando.fr/ws
+    protocol: stomp
+channels:
+  /topic/market-data:
+    subscribe:
+        summary: Receive real-time market signals for cryptocurrencies
+        message:
+            name: MarketData
+            payload:
+            $ref: '#/components/schemas/MarketDataDocument'
+  /topic/alerts:
+    subscribe:
+      summary: Receive real-time alerts about crypto events
+      message:
+        name: Alert
+        payload:
+          $ref: '#/components/schemas/AlertBo'
+  /topic/metrics:
+    subscribe:
+      summary: Receive metrics about article analysis and sentiment
+      message:
+        name: Metrics
+        payload:
+          $ref: '#/components/schemas/MetricsBo'
+  /topic/new-article:
+    subscribe:
+      summary: Receive notifications when a new article is processed
+      message:
+        name: Article
+        payload:
+          $ref: '#/components/schemas/ArticleBo'
+
+components:
+  schemas:
+    CryptoEntityResult:
+      type: object
+      properties:
+        entities:
+          type: array
+          items:
+            type: string
+        method:
+          type: string
+        reasoning:
+          type: string
+        totalMentions:
+          type: integer
+        avgConfidence:
+          type: number
+          format: double
+
+    MarketSignalResult:
+      type: object
+      properties:
+        signals:
+          type: array
+          items:
+            $ref: '#/components/schemas/MarketSignal'
+        totalSignals:
+          type: integer
+        avgConfidence:
+          type: number
+          format: double
+
+    MarketSignal:
+      type: object
+      properties:
+        type:
+          $ref: '#/components/schemas/PriceSignal'
+        value:
+          type: string
+        confidence:
+          type: number
+          format: double
+        position:
+          type: integer
+
+    PriceSignal:
+      type: string
+      enum:
+        - PRICE_TARGET
+        - PERCENTAGE_MOVE
+        - VOLUME_SPIKE
+        - ABSOLUTE
+
+    AlertBo:
+      type: object
+      properties:
+        sourceAnalysisId:
+          type: string
+        sourceArticleId:
+          type: string
+        cryptos:
+          type: array
+          items:
+            type: string
+        message:
+          type: string
+        sentiment:
+          type: string
+        timestamp:
+          type: integer
+          format: int64
+
+    MetricsBo:
+      type: object
+      properties:
+        totalArticles: { type: integer }
+        articlesLastHour: { type: integer }
+        nbOfArticlesAnalysed: { type: integer }
+        nbOfArticlesAnalysedLastHour: { type: integer }
+        totalPositiveArticles: { type: integer }
+        totalNegativeArticles: { type: integer }
+        totalNeutralArticles: { type: integer }
+        totalHighUrgencyArticles: { type: integer }
+        totalMediumUrgencyArticles: { type: integer }
+        totalLowUrgencyArticles: { type: integer }
+        avgRiskScore: { type: number, format: double }
+        totalCryptos: { type: integer }
+        topCryptos:
+          type: array
+          items: { type: string }
+        polarityNegativeScore: { type: number, format: double }
+        polarityPositiveScore: { type: number, format: double }
+
+    ArticleBo:
+      type: object
+      properties:
+        articleId: { type: string }
+        source: { type: string }
+        canonicalUrl: { type: string }
+        url: { type: string }
+        title: { type: string }
+        summary: { type: string }
+        content: { type: string }
+        authors:
+          type: array
+          items: { type: string }
+        categories:
+          type: array
+          items: { type: string }
+        tags:
+          type: array
+          items: { type: string }
+        tickers:
+          type: array
+          items: { type: string }
+        images:
+          type: array
+          items: { type: string }
+        publishedAt: { type: integer, format: int64 }
+        fetchedAt: { type: integer, format: int64 }
+        contentHash: { type: string }
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    MarketDataDocument:
+      type: object
+      properties:
+        id: { type: string }
+        symbol: { type: string }
+        interval: { type: string }
+        openPrice: { type: number, format: double }
+        closePrice: { type: number, format: double }
+        highPrice: { type: number, format: double }
+        lowPrice: { type: number, format: double }
+        volume: { type: number, format: double }
+        quoteVolume: { type: number, format: double }
+        timestamp: { type: integer, format: int64 }
+        createdAt: { type: integer, format: int64 }
+        closeTime: { type: integer, format: int64 }
+        isClosed: { type: boolean }

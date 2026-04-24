@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: cryptoviz-backend
+  data:
+    mongodb:
+      uri: mongodb://root:pass@localhost:27017/cryptoviz?authSource=admin
+      database: cryptoviz
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+          max-wait: 2000ms
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000
+  liquibase:
+    enabled: true
+    change-log: classpath:/liquibase/changelog-master.json
+  kafka:
+    bootstrap-servers: localhost:9092
+    enable-consuming-article-topic: true
+    enable-consuming-market-data-topic: true
+    schema-registry-url: http://localhost:8081
+    consumer:
+      group-id: cryptoviz
+  web:
+    resources:
+      add-mappings: false
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,application/hal+json,application/xml,text/html,text/xml,text/plain
+    min-response-size: 1024
+
+logging:
+  level:
+    root: INFO
+    com.epitech.cryptoviz_backend: DEBUG
+    org.apache.kafka: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    enable:
+      jvm: false
+      process: false
+      system: false
+      disk: false
+
+jwt:
+  secret: o$AsLFDDi!QAd&?b8ygP&mo4GdTTgz#FN&yDH8SH
+  expiration: 86400000
+
+app:
+  scheduler:
+    cron:
+      article-failed-analysis: '0 0 2 * * ?'
+  analysis:
+    enabledForUpdatedArticles: false
+    method: NLP
+  swagger:
+    url: http://localhost:8080
+  origin:
+    url: '*'

@@ -1,0 +1,1526 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AnalysisDetails Component Snapshot Testing should match snapshot with full analysis 1`] = `
+<div>
+  <div
+    class="space-y-6"
+  >
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Analysis Overview
+        </div>
+        <div
+          class="text-muted-foreground text-sm"
+          data-slot="card-description"
+        >
+          Analysis performed at 
+          01 Jan 2024 12:00:00
+        </div>
+      </div>
+      <div
+        class="px-6"
+        data-slot="card-content"
+      >
+        <button
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:cursor-pointer border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 px-4 py-2 has-[>svg]:px-3 w-full sm:w-auto"
+          data-slot="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-external-link w-4 h-4 mr-2"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15 3h6v6"
+            />
+            <path
+              d="M10 14 21 3"
+            />
+            <path
+              d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+            />
+          </svg>
+          View Original Article
+        </button>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Sentiment Analysis
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Sentiment
+            </span>
+            <div>
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent [a&]:hover:bg-primary/90 bg-green-100 text-green-800"
+                data-slot="badge"
+              >
+                POSITIVE
+              </span>
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Score
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              85.00
+              %
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              92.00
+              %
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Key Phrases
+          </span>
+          <div
+            class="space-y-2"
+          >
+            <div
+              class="text-sm p-3 bg-muted rounded-md border"
+            >
+              bullish trend
+            </div>
+            <div
+              class="text-sm p-3 bg-muted rounded-md border"
+            >
+              strong growth
+            </div>
+            <div
+              class="text-sm p-3 bg-muted rounded-md border"
+            >
+              market optimism
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Method
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            NLP + Sentiment Analysis
+          </p>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Reasoning
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Overall positive sentiment detected with high confidence
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Risk Analysis
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Urgency Level
+            </span>
+            <div>
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent [a&]:hover:bg-primary/90 bg-orange-200 text-orange-900"
+                data-slot="badge"
+              >
+                HIGH
+              </span>
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Risk Score
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              75.00
+              %
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              88.00
+              %
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Risk Features
+          </span>
+          <div
+            class="relative w-full overflow-x-auto"
+            data-slot="table-container"
+          >
+            <table
+              class="w-full caption-bottom text-sm"
+              data-slot="table"
+            >
+              <thead
+                class="[&_tr]:border-b"
+                data-slot="table-header"
+              >
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <th
+                    class="text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]"
+                    data-slot="table-head"
+                  >
+                    Feature
+                  </th>
+                  <th
+                    class="text-foreground h-10 px-2 align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-head"
+                  >
+                    Score
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                class="[&_tr:last-child]:border-0"
+                data-slot="table-body"
+              >
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium"
+                    data-slot="table-cell"
+                  >
+                    volatility
+                  </td>
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-cell"
+                  >
+                    65.00
+                    %
+                  </td>
+                </tr>
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium"
+                    data-slot="table-cell"
+                  >
+                    market-impact
+                  </td>
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-cell"
+                  >
+                    80.00
+                    %
+                  </td>
+                </tr>
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium"
+                    data-slot="table-cell"
+                  >
+                    time-sensitivity
+                  </td>
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-cell"
+                  >
+                    90.00
+                    %
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Cryptocurrency Mentions
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Total Mentions
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              15
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Average Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              94.00
+              %
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Method
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Named Entity Recognition
+          </p>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Reasoning
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Multiple cryptocurrency mentions detected
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      data-testid="signals-chart"
+    >
+      Signals Chart - 
+      2
+       signals
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Trading Signals Summary
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Total Signals
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              2
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Average Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              81.50
+              %
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`AnalysisDetails Component Snapshot Testing should match snapshot with negative sentiment 1`] = `
+<div>
+  <div
+    class="space-y-6"
+  >
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Analysis Overview
+        </div>
+        <div
+          class="text-muted-foreground text-sm"
+          data-slot="card-description"
+        >
+          Analysis performed at 
+          01 Jan 2024 12:00:00
+        </div>
+      </div>
+      <div
+        class="px-6"
+        data-slot="card-content"
+      >
+        <button
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:cursor-pointer border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 px-4 py-2 has-[>svg]:px-3 w-full sm:w-auto"
+          data-slot="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-external-link w-4 h-4 mr-2"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15 3h6v6"
+            />
+            <path
+              d="M10 14 21 3"
+            />
+            <path
+              d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+            />
+          </svg>
+          View Original Article
+        </button>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Sentiment Analysis
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Sentiment
+            </span>
+            <div>
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent [a&]:hover:bg-primary/90 bg-red-100 text-red-800"
+                data-slot="badge"
+              >
+                NEGATIVE
+              </span>
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Score
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              -65.00
+              %
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              92.00
+              %
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Key Phrases
+          </span>
+          <div
+            class="space-y-2"
+          >
+            <div
+              class="text-sm p-3 bg-muted rounded-md border"
+            >
+              bullish trend
+            </div>
+            <div
+              class="text-sm p-3 bg-muted rounded-md border"
+            >
+              strong growth
+            </div>
+            <div
+              class="text-sm p-3 bg-muted rounded-md border"
+            >
+              market optimism
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Method
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            NLP + Sentiment Analysis
+          </p>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Reasoning
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Overall positive sentiment detected with high confidence
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Risk Analysis
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Urgency Level
+            </span>
+            <div>
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent [a&]:hover:bg-primary/90 bg-orange-200 text-orange-900"
+                data-slot="badge"
+              >
+                HIGH
+              </span>
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Risk Score
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              75.00
+              %
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              88.00
+              %
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Risk Features
+          </span>
+          <div
+            class="relative w-full overflow-x-auto"
+            data-slot="table-container"
+          >
+            <table
+              class="w-full caption-bottom text-sm"
+              data-slot="table"
+            >
+              <thead
+                class="[&_tr]:border-b"
+                data-slot="table-header"
+              >
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <th
+                    class="text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]"
+                    data-slot="table-head"
+                  >
+                    Feature
+                  </th>
+                  <th
+                    class="text-foreground h-10 px-2 align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-head"
+                  >
+                    Score
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                class="[&_tr:last-child]:border-0"
+                data-slot="table-body"
+              >
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium"
+                    data-slot="table-cell"
+                  >
+                    volatility
+                  </td>
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-cell"
+                  >
+                    65.00
+                    %
+                  </td>
+                </tr>
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium"
+                    data-slot="table-cell"
+                  >
+                    market-impact
+                  </td>
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-cell"
+                  >
+                    80.00
+                    %
+                  </td>
+                </tr>
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium"
+                    data-slot="table-cell"
+                  >
+                    time-sensitivity
+                  </td>
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-cell"
+                  >
+                    90.00
+                    %
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Cryptocurrency Mentions
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Total Mentions
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              15
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Average Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              94.00
+              %
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Method
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Named Entity Recognition
+          </p>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Reasoning
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Multiple cryptocurrency mentions detected
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      data-testid="signals-chart"
+    >
+      Signals Chart - 
+      2
+       signals
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Trading Signals Summary
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Total Signals
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              2
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Average Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              81.50
+              %
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`AnalysisDetails Component Snapshot Testing should match snapshot with no signals 1`] = `
+<div>
+  <div
+    class="space-y-6"
+  >
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Analysis Overview
+        </div>
+        <div
+          class="text-muted-foreground text-sm"
+          data-slot="card-description"
+        >
+          Analysis performed at 
+          01 Jan 2024 12:00:00
+        </div>
+      </div>
+      <div
+        class="px-6"
+        data-slot="card-content"
+      >
+        <button
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:cursor-pointer border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 px-4 py-2 has-[>svg]:px-3 w-full sm:w-auto"
+          data-slot="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-external-link w-4 h-4 mr-2"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15 3h6v6"
+            />
+            <path
+              d="M10 14 21 3"
+            />
+            <path
+              d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+            />
+          </svg>
+          View Original Article
+        </button>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Sentiment Analysis
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Sentiment
+            </span>
+            <div>
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent [a&]:hover:bg-primary/90 bg-green-100 text-green-800"
+                data-slot="badge"
+              >
+                POSITIVE
+              </span>
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Score
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              85.00
+              %
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              92.00
+              %
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Key Phrases
+          </span>
+          <div
+            class="space-y-2"
+          >
+            <div
+              class="text-sm p-3 bg-muted rounded-md border"
+            >
+              bullish trend
+            </div>
+            <div
+              class="text-sm p-3 bg-muted rounded-md border"
+            >
+              strong growth
+            </div>
+            <div
+              class="text-sm p-3 bg-muted rounded-md border"
+            >
+              market optimism
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Method
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            NLP + Sentiment Analysis
+          </p>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Reasoning
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Overall positive sentiment detected with high confidence
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Risk Analysis
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Urgency Level
+            </span>
+            <div>
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent [a&]:hover:bg-primary/90 bg-orange-200 text-orange-900"
+                data-slot="badge"
+              >
+                HIGH
+              </span>
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Risk Score
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              75.00
+              %
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              88.00
+              %
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Risk Features
+          </span>
+          <div
+            class="relative w-full overflow-x-auto"
+            data-slot="table-container"
+          >
+            <table
+              class="w-full caption-bottom text-sm"
+              data-slot="table"
+            >
+              <thead
+                class="[&_tr]:border-b"
+                data-slot="table-header"
+              >
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <th
+                    class="text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]"
+                    data-slot="table-head"
+                  >
+                    Feature
+                  </th>
+                  <th
+                    class="text-foreground h-10 px-2 align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-head"
+                  >
+                    Score
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                class="[&_tr:last-child]:border-0"
+                data-slot="table-body"
+              >
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium"
+                    data-slot="table-cell"
+                  >
+                    volatility
+                  </td>
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-cell"
+                  >
+                    65.00
+                    %
+                  </td>
+                </tr>
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium"
+                    data-slot="table-cell"
+                  >
+                    market-impact
+                  </td>
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-cell"
+                  >
+                    80.00
+                    %
+                  </td>
+                </tr>
+                <tr
+                  class="hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors"
+                  data-slot="table-row"
+                >
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium"
+                    data-slot="table-cell"
+                  >
+                    time-sensitivity
+                  </td>
+                  <td
+                    class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right"
+                    data-slot="table-cell"
+                  >
+                    90.00
+                    %
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Cryptocurrency Mentions
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Total Mentions
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              15
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Average Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              94.00
+              %
+            </div>
+          </div>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Method
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Named Entity Recognition
+          </p>
+        </div>
+        <div
+          class="space-y-2"
+        >
+          <span
+            class="text-sm font-medium"
+          >
+            Reasoning
+          </span>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Multiple cryptocurrency mentions detected
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="leading-none font-semibold"
+          data-slot="card-title"
+        >
+          Trading Signals Summary
+        </div>
+      </div>
+      <div
+        class="px-6 space-y-4"
+        data-slot="card-content"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Total Signals
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              0
+            </div>
+          </div>
+          <div
+            class="space-y-2"
+          >
+            <span
+              class="text-sm font-medium text-muted-foreground"
+            >
+              Average Confidence
+            </span>
+            <div
+              class="text-2xl font-bold"
+            >
+              0.00
+              %
+            </div>
+          </div>
+        </div>
+        <p
+          class="text-sm text-muted-foreground italic"
+        >
+          No trading signals detected in this analysis.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;

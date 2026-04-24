@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ThemeProvider Component Snapshot Tests should match snapshot with custom props 1`] = `
+<div>
+  <div>
+    Content
+  </div>
+</div>
+`;
+
+exports[`ThemeProvider Component Snapshot Tests should match snapshot with default props 1`] = `
+<div>
+  <div>
+    Content
+  </div>
+</div>
+`;

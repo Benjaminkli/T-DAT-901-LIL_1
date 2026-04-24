@@ -1,0 +1,154 @@
+# name: CI/CD
+
+# on:
+#   pull_request:
+#     branches:
+#       - main
+#     types: [opened, synchronize, reopened, closed]
+#   push:
+#     branches:
+#       - main
+
+# jobs:
+#   test-scraper:
+#     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize' || github.event.action == 'reopened'))
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v4
+
+#       - name: Cache Rust dependencies
+#         uses: actions/cache@v3
+#         with:
+#           path: |
+#             ~/.cargo/registry
+#             ~/.cargo/git
+#           key: ${{ runner.os }}-cargo-registry-${{ hashFiles('scraper/Cargo.lock') }}
+
+#       - name: Cache Rust build
+#         uses: actions/cache@v3
+#         with:
+#           path: scraper/target
+#           key: ${{ runner.os }}-cargo-target-${{ hashFiles('scraper/Cargo.lock') }}
+#           restore-keys: |
+#             ${{ runner.os }}-cargo-target-
+
+#       - name: Set up Rust
+#         uses: actions-rs/toolchain@v1
+#         with:
+#           toolchain: stable
+#           override: true
+
+#       - name: Run tests
+#         run: |
+#           cd scraper
+#           cargo test --verbose -- --nocapture
+
+#   test-cryptoviz-backend:
+#     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize' || github.event.action == 'reopened'))
+#     runs-on: ubuntu-latest
+#     services:
+#       mongo:
+#         image: mongo:7
+#         ports:
+#           - 27017:27017
+#     env:
+#       SPRING_DATA_MONGODB_URI: mongodb://localhost:27017/cryptoviz
+#       SPRING_DATA_MONGODB_DATABASE: cryptoviz
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v4
+
+#       - name: Set up JDK 21
+#         uses: actions/setup-java@v3
+#         with:
+#           distribution: temurin
+#           java-version: 21
+
+#       - name: Cache Maven dependencies
+#         uses: actions/cache@v3
+#         with:
+#           path: ~/.m2/repository
+#           key: ${{ runner.os }}-maven-${{ hashFiles('cryptoviz-backend/pom.xml') }}
+
+#       - name: Run tests
+#         run: |
+#           cd cryptoviz-backend
+#           # ./mvnw test
+
+#   test-web-ui:
+#     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize' || github.event.action == 'reopened'))
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v4
+
+#       - name: Cache Node modules
+#         uses: actions/cache@v3
+#         with:
+#           path: ~/.npm
+#           key: ${{ runner.os }}-node-${{ hashFiles('web-ui/package-lock.json') }}
+
+#       - name: Run tests
+#         run: |
+#           cd web-ui
+#           npm install
+#           # npm test -- --watchAll=false
+
+#   build-and-deploy:
+#     needs: [test-scraper, test-cryptoviz-backend, test-web-ui]
+#     if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main'
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v4
+
+#       - name: Set up Docker Buildx
+#         uses: docker/setup-buildx-action@v3
+
+#       - name: Log in to Docker Hub
+#         uses: docker/login-action@v2
+#         with:
+#           username: ${{ secrets.DOCKERHUB_USERNAME }}
+#           password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+#       - name: Build and push scraper image
+#         uses: docker/build-push-action@v4
+#         with:
+#           context: .
+#           file: ./scraper/Dockerfile
+#           push: true
+#           tags: ${{ secrets.DOCKERHUB_USERNAME }}/scraper:latest
+#           cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/scraper:latest
+#           cache-to: type=inline
+
+#       - name: Build and push cryptoviz-backend image
+#         uses: docker/build-push-action@v4
+#         with:
+#           context: .
+#           file: ./cryptoviz-backend/Dockerfile
+#           push: true
+#           tags: ${{ secrets.DOCKERHUB_USERNAME }}/cryptoviz-backend:latest
+#           cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/cryptoviz-backend:latest
+#           cache-to: type=inline
+
+#       - name: Build and push web-ui image
+#         uses: docker/build-push-action@v4
+#         with:
+#           context: .
+#           file: ./web-ui/Dockerfile
+#           push: true
+#           tags: ${{ secrets.DOCKERHUB_USERNAME }}/web-ui:latest
+#           cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/web-ui:latest
+#           cache-to: type=inline
+
+#       - name: Deploy to Server
+#         uses: appleboy/ssh-action@v1.0.0
+#         with:
+#           host: ${{ secrets.SSH_HOST }}
+#           username: ${{ secrets.SSH_USER }}
+#           key: ${{ secrets.SSH_KEY }}
+#           script: |
+#             cd /home/deploy/cryptoviz
+#             docker compose pull
+#             docker compose up -d

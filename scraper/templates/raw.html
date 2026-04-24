@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{SCRAPER_NAME}} - Raw HTML</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          sans-serif;
+        background: #0f0f23;
+        color: #e0e0e0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      h1 {
+        color: #667eea;
+        margin-bottom: 20px;
+      }
+      a {
+        color: #667eea;
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      iframe {
+        width: 100%;
+        height: 70vh;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        background: white;
+      }
+      .info-section {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 20px;
+      }
+      .info-row {
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .info-row:last-child {
+        margin-bottom: 0;
+      }
+      .label {
+        font-weight: bold;
+        color: #a8a8a8;
+        min-width: 100px;
+      }
+      .value {
+        color: #e0e0e0;
+      }
+      .source-link {
+        color: #667eea;
+        margin: 0;
+      }
+      .status-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.85em;
+        font-weight: bold;
+      }
+      .fetching {
+        background: rgba(59, 130, 246, 0.2);
+        color: #3b82f6;
+      }
+      .scraping {
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+      }
+      .ready {
+        background: rgba(34, 197, 94, 0.2);
+        color: #22c55e;
+      }
+      .error-fetching,
+      .error-parsing {
+        background: rgba(239, 68, 68, 0.2);
+        color: #ef4444;
+      }
+      .error-row {
+        border-top: 1px solid rgba(239, 68, 68, 0.3);
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+      .error-text {
+        color: #ef4444;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+      }
+      /* Hide article URL link if empty, show message instead */
+      .info-row[data-content=''] .article-url-link {
+        display: none;
+      }
+      .info-row:not([data-content='']) .no-article-url {
+        display: none;
+      }
+      /* Hide error row if no error */
+      .info-row.error-row[data-content=''] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="/">← Back to Dashboard</a>
+      <h1>🔍 {{SCRAPER_NAME}} - Raw HTML with Highlights</h1>
+
+      <div class="info-section">
+        <div class="info-row">
+          <span class="label">Status:</span>
+          <span class="status-badge {{STATUS_CLASS}}">{{STATUS}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Source:</span>
+          <a href="{{SOURCE_URL}}" target="_blank" class="source-link"
+            >{{SOURCE_URL}}</a
+          >
+        </div>
+        <div class="info-row" data-content="{{ARTICLE_URL}}">
+          <span class="label">Article URL:</span>
+          <a
+            href="{{ARTICLE_URL}}"
+            target="_blank"
+            class="source-link article-url-link"
+            >{{ARTICLE_URL}}</a
+          >
+          <span class="value no-article-url" style="color: #888"
+            >No URL found in article</span
+          >
+        </div>
+        <div class="info-row">
+          <span class="label">Client Type:</span>
+          <span class="value">{{CLIENT_TYPE}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Stats:</span>
+          <span class="value">{{STATS}}</span>
+        </div>
+        <div class="info-row error-row" data-content="{{ERROR_MESSAGE}}">
+          <span class="label">Error:</span>
+          <span class="error-text">{{ERROR_MESSAGE}}</span>
+        </div>
+      </div>
+
+      <iframe
+        srcdoc="{{HTML_CONTENT}}"
+        sandbox="allow-same-origin"
+        title="Raw HTML Content"
+      ></iframe>
+    </div>
+  </body>
+</html>

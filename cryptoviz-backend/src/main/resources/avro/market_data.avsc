@@ -1,0 +1,63 @@
+{
+  "type": "record",
+  "name": "MarketData",
+  "namespace": "cryptoviz",
+  "doc": "Represents cryptocurrency market data from Binance WebSocket",
+  "fields": [
+    {
+      "name": "symbol",
+      "type": "string",
+      "doc": "Cryptocurrency symbol (e.g., Bitcoin, Ethereum)"
+    },
+    {
+      "name": "interval",
+      "type": "string",
+      "doc": "Kline interval (e.g., 1m, 5m, 1h)"
+    },
+    {
+      "name": "open_price",
+      "type": "double",
+      "doc": "Opening price for the interval"
+    },
+    {
+      "name": "high_price",
+      "type": "double",
+      "doc": "Highest price during the interval"
+    },
+    {
+      "name": "low_price",
+      "type": "double",
+      "doc": "Lowest price during the interval"
+    },
+    {
+      "name": "close_price",
+      "type": "double",
+      "doc": "Closing price for the interval"
+    },
+    {
+      "name": "volume",
+      "type": "double",
+      "doc": "Trading volume during the interval"
+    },
+    {
+      "name": "quote_volume",
+      "type": "double",
+      "doc": "Quote asset volume during the interval"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Start time of the kline interval (Unix timestamp in milliseconds)"
+    },
+    {
+      "name": "close_time",
+      "type": "long",
+      "doc": "Close time of the kline interval (Unix timestamp in milliseconds)"
+    },
+    {
+      "name": "is_closed",
+      "type": "boolean",
+      "doc": "Whether the kline is closed (completed)"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[package]
+name = "cryptoviz"
+version = "1.0.0"
+edition = "2024"
+
+[[bin]]
+name = "scraper"
+path = "src/main.rs"
+
+[[bin]]
+name = "debug_scraper"
+path = "src/bin/debug_scraper.rs"
+
+[profile.release]
+debug = true
+
+[dependencies]
+reqwest = { version = "0.12.23", features = ["json", "blocking"] }
+tokio = { version = "1.47.1", features = ["full"] }
+scraper = "0.24.0"
+serde = { version = "1.0.226", features = ["derive"] }
+serde_json = "1.0.145"
+chrono = { version = "0.4.42", features = ["serde"] }
+async-trait = "0.1.89"
+lazy_static = "1.5.0"
+once_cell = "1.21.3"
+rdkafka = { version = "0.38.0", features = ["cmake-build"] }
+apache-avro = "0.20.0"
+blake3 = "1.8.2"
+serial_test = "3.2.0"
+num_cpus = "1.17.0"
+tracing = "0.1.37"
+tracing-subscriber = { version = "0.3.20", features = ["fmt"] }
+colored = "3.0.0"
+headless_chrome = "1.0.18"
+kuchiki = "0.8.1"
+phf = { version = "0.13.1", features = ["macros"] }
+futures = "0.3.31"
+prometheus = "0.13.4"
+warp = { version = "0.3.7", features = ["websocket"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+backoff = { version = "0.4.0", features = ["tokio"] }
+url = "2.5.4"
+redis = { version = "0.27.5", features = ["tokio-comp", "connection-manager"] }
+bb8 = "0.8.5"
+bb8-redis = "0.18.0"
+percent-encoding = "2.3.2"
+
+# WebSocket client for Binance
+tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
+tungstenite = "0.21"

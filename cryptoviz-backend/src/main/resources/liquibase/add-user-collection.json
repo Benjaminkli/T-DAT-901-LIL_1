@@ -1,0 +1,44 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "add-user-collection",
+        "author": "azoulux",
+        "preConditions": [
+          {
+            "onFail": "MARK_RAN"
+          },
+          {
+            "not": [
+              {
+                "collectionExists": { "collectionName": "users" }
+              }
+            ]
+          }
+        ],
+        "comment": "Create collection user if it doesn't exist",
+        "changes": [
+          {
+            "createCollection": {
+              "collectionName": "users"
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "users",
+              "keys": { "$rawJson": { "email": 1 } },
+              "options": { "$rawJson": { "unique": true, "name": "email_unique" } }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "users",
+              "keys": { "$rawJson": { "pseudonym":  1} },
+              "options": { "$rawJson": { "unique": true, "name": "pseudonym_unique" } }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

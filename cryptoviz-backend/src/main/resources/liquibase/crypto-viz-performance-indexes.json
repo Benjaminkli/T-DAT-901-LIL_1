@@ -1,0 +1,95 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "add-compound-indexes-articles",
+        "author": "copilot",
+        "comment": "Add compound indexes for optimized queries on articles collection",
+        "changes": [
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": {
+                "$rawJson": {
+                  "publishedAt": -1,
+                  "source": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "publishedAt_desc_source_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": {
+                "$rawJson": {
+                  "source": 1,
+                  "publishedAt": -1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "source_publishedAt_desc_idx"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "add-ttl-index-articles",
+        "author": "copilot",
+        "comment": "Add TTL index to auto-delete articles older than 90 days",
+        "changes": [
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": {
+                "$rawJson": {
+                  "createdAt": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "createdAt_ttl_idx",
+                  "expireAfterSeconds": 7776000
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "add-analysis-indexes",
+        "author": "copilot",
+        "comment": "Add indexes for analysis collection performance",
+        "changes": [
+          {
+            "createIndex": {
+              "collectionName": "analysis",
+              "keys": {
+                "$rawJson": {
+                  "articleId": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "unique": true,
+                  "name": "articleId_unique_analysis"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

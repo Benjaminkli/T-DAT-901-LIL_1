@@ -1,0 +1,401 @@
+{
+  "id": null,
+  "uid": "backend-metrics",
+  "title": "🖥️ Backend - CryptoViz",
+  "tags": ["backend", "spring-boot", "cryptoviz", "kafka", "market-data"],
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 0,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 100,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "type": "row",
+      "title": "📰 Articles Processing",
+      "collapsed": false
+    },
+    {
+      "id": 1,
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 1 },
+      "type": "stat",
+      "title": "Articles Processed",
+      "targets": [
+        {
+          "expr": "article_processing_time_seconds_count{job=\"backend\"}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 10, "color": "yellow" },
+              { "value": 100, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 2,
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 1 },
+      "type": "stat",
+      "title": "Article Processing Rate",
+      "targets": [
+        {
+          "expr": "rate(article_processing_time_seconds_count{job=\"backend\"}[5m])",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "decimals": 2,
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 3,
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 1 },
+      "type": "stat",
+      "title": "Avg Processing Time",
+      "targets": [
+        {
+          "expr": "rate(article_processing_time_seconds_sum{job=\"backend\"}[5m]) / rate(article_processing_time_seconds_count{job=\"backend\"}[5m])",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 3,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "green" },
+              { "value": 1, "color": "yellow" },
+              { "value": 5, "color": "red" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 4,
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 1 },
+      "type": "stat",
+      "title": "Kafka Messages Consumed",
+      "targets": [
+        {
+          "expr": "spring_kafka_listener_seconds_count{job=\"backend\"}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 1, "color": "yellow" },
+              { "value": 10, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 200,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 5 },
+      "type": "row",
+      "title": "💹 Market Data Processing",
+      "collapsed": false
+    },
+    {
+      "id": 5,
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 6 },
+      "type": "stat",
+      "title": "Market Data Processed",
+      "targets": [
+        {
+          "expr": "market_data_processed_total{type=\"market_data\"}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 100, "color": "yellow" },
+              { "value": 1000, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 6,
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 6 },
+      "type": "stat",
+      "title": "Market Data Rate",
+      "targets": [
+        {
+          "expr": "rate(market_data_processed_total{type=\"market_data\"}[1m])",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "decimals": 2,
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 7,
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 6 },
+      "type": "stat",
+      "title": "Market Data Errors",
+      "targets": [
+        {
+          "expr": "market_data_errors_total{type=\"market_data\"}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "green" },
+              { "value": 1, "color": "yellow" },
+              { "value": 10, "color": "red" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 8,
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 6 },
+      "type": "stat",
+      "title": "Avg Market Data Processing Time",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, rate(market_data_processing_time_seconds_bucket{type=\"market_data\"}[5m]))",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 4,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "green" },
+              { "value": 0.1, "color": "yellow" },
+              { "value": 0.5, "color": "red" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 9,
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 10 },
+      "type": "graph",
+      "title": "Market Data Processing Latency (Percentiles)",
+      "yaxes": [
+        {
+          "label": "seconds",
+          "format": "s"
+        },
+        {
+          "label": null,
+          "format": "short"
+        }
+      ],
+      "xaxis": {
+        "mode": "time",
+        "show": true
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, rate(market_data_processing_time_seconds_bucket{type=\"market_data\"}[5m]))",
+          "refId": "A",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, rate(market_data_processing_time_seconds_bucket{type=\"market_data\"}[5m]))",
+          "refId": "B",
+          "legendFormat": "p95"
+        },
+        {
+          "expr": "histogram_quantile(0.99, rate(market_data_processing_time_seconds_bucket{type=\"market_data\"}[5m]))",
+          "refId": "C",
+          "legendFormat": "p99"
+        },
+        {
+          "expr": "histogram_quantile(1.00, rate(market_data_processing_time_seconds_bucket{type=\"market_data\"}[5m]))",
+          "refId": "D",
+          "legendFormat": "p100 (max)"
+        }
+      ],
+      "legend": {
+        "show": true,
+        "values": true,
+        "min": true,
+        "max": true,
+        "current": true,
+        "avg": true
+      },
+      "fill": 0,
+      "linewidth": 2,
+      "nullPointMode": "null"
+    },
+    {
+      "id": 500,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 28 },
+      "type": "row",
+      "title": "🌐 HTTP Metrics",
+      "collapsed": false
+    },
+    {
+      "id": 16,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 29 },
+      "type": "graph",
+      "title": "HTTP Requests Rate",
+      "yaxes": [
+        {
+          "label": "req/s",
+          "format": "ops"
+        },
+        {
+          "label": null,
+          "format": "short"
+        }
+      ],
+      "xaxis": {
+        "mode": "time",
+        "show": true
+      },
+      "targets": [
+        {
+          "expr": "sum by(status) (rate(http_server_requests_seconds_count{job=\"backend\"}[5m]))",
+          "refId": "A",
+          "legendFormat": "{{status}}"
+        }
+      ],
+      "legend": {
+        "show": true,
+        "values": true,
+        "current": true,
+        "avg": true
+      },
+      "fill": 1,
+      "linewidth": 2,
+      "nullPointMode": "null",
+      "stack": true
+    },
+    {
+      "id": 17,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 29 },
+      "type": "graph",
+      "title": "HTTP Request Duration (p95)",
+      "yaxes": [
+        {
+          "label": "seconds",
+          "format": "s"
+        },
+        {
+          "label": null,
+          "format": "short"
+        }
+      ],
+      "xaxis": {
+        "mode": "time",
+        "show": true
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by(uri, le) (rate(http_server_requests_seconds_bucket{job=\"backend\"}[5m])))",
+          "refId": "A",
+          "legendFormat": "{{uri}}"
+        }
+      ],
+      "legend": {
+        "show": true,
+        "values": true,
+        "current": true,
+        "avg": true,
+        "alignAsTable": true,
+        "rightSide": false
+      },
+      "fill": 0,
+      "linewidth": 2,
+      "nullPointMode": "null"
+    }
+  ]
+}

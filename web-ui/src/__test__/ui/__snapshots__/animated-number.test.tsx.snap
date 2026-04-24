@@ -1,0 +1,23 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AnimatedNumber Component Snapshot Testing should match snapshot with all props 1`] = `
+<div>
+  <span
+    class="animated-price"
+  >
+    $
+    999.99
+     USD
+  </span>
+</div>
+`;
+
+exports[`AnimatedNumber Component Snapshot Testing should match snapshot with basic props 1`] = `
+<div>
+  <span
+    class=""
+  >
+    100
+  </span>
+</div>
+`;

@@ -1,0 +1,25 @@
+# Ignore Docker-related files
+*.log
+docker-compose.override.yml
+compose.override.yml
+.env
+.env.*
+!.env.example
+.claude/
+.docker/
+docker-data/
+docker-compose*.local.yml
+compose*.local.yml
+
+# Ignore Docker volumes and build artifacts
+volumes/
+tmp/
+build/
+.cache/
+__pycache__/
+
+# Ignore Docker secrets
+secrets/
+target/
+temp/
+node_modules/

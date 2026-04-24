@@ -1,0 +1,102 @@
+{
+  "type": "record",
+  "name": "Article",
+  "namespace": "cryptoviz",
+  "doc": "Represents a news article with metadata, content, and source information",
+  "fields": [
+    {
+      "name": "article_id",
+      "type": "string",
+      "doc": "Unique identifier of the article"
+    },
+    {
+      "name": "source",
+      "type": {
+        "type": "enum",
+        "name": "Source",
+        "symbols": [
+          "CoinTelegraph",
+          "CoinDesk",
+          "BitcoinMagazine",
+          "CryptoSlate",
+          "TheBlock",
+          "NewsBTC",
+          "Decrypt"
+        ],
+        "doc": "Source of the article (CoinTelegraph or CoinDesk)"
+      }
+    },
+    {
+      "name": "canonical_url",
+      "type": "string",
+      "doc": "Canonical URL of the article (without parameters)"
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "doc": "Actual URL of the article"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "doc": "Title of the article"
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "doc": "Summary of the article"
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "doc": "Full content of the article"
+    },
+    {
+      "name": "authors",
+      "type": { "type": "array", "items": "string" },
+      "doc": "List of authors"
+    },
+    {
+      "name": "categories",
+      "type": { "type": "array", "items": "string" },
+      "doc": "Categories of the article"
+    },
+    {
+      "name": "tags",
+      "type": { "type": "array", "items": "string" },
+      "doc": "Tags associated with the article"
+    },
+    {
+      "name": "tickers",
+      "type": { "type": "array", "items": "string" },
+      "doc": "Financial tickers mentioned in the article"
+    },
+    {
+      "name": "images",
+      "type": { "type": "array", "items": "string" },
+      "doc": "URLs of images"
+    },
+    {
+      "name": "published_at",
+      "type": ["null", "long"],
+      "default": null,
+      "doc": "Publication date as a timestamp"
+    },
+    {
+      "name": "fetched_at",
+      "type": "long",
+      "doc": "Date when the article was fetched (timestamp)"
+    },
+    {
+      "name": "content_hash",
+      "type": "string",
+      "doc": "Hash of the content to detect duplicates"
+    },
+    {
+      "name": "metadata",
+      "type": ["null", { "type": "map", "values": "string" }],
+      "default": null,
+      "doc": "Additional metadata"
+    }
+  ]
+}

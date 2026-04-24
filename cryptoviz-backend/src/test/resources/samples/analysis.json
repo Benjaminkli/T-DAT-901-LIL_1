@@ -1,0 +1,215 @@
+[
+  {
+    "id": "673707d1e2b8a94f5c789abc",
+    "analysisId": "analysis-btc-surge-001",
+    "articleId": "article-btc-surge-2024-001",
+    "sentiment": {
+      "overallSentiment": 0.85,
+      "sentiment": "POSITIVE",
+      "confidence": 0.92,
+      "keyPhrases": ["institutional interest", "surge", "positive regulatory developments", "growth"],
+      "reasoning": "Article discusses Bitcoin's price surge and institutional adoption with overwhelmingly positive tone",
+      "method": "stanford"
+    },
+    "cryptos": {
+      "entities": ["bitcoin", "BTC"],
+      "method": "stanford",
+      "reasoning": "Extracted from article content",
+      "totalMentions": 5,
+      "avgConfidence": 0.9
+    },
+    "signals": {
+      "signals": [
+        {
+          "type": "PRICE_TARGET",
+          "value": "institutional adoption expected to drive prices higher",
+          "confidence": 0.88,
+          "position": 100
+        }
+      ],
+      "totalSignals": 1,
+      "avgConfidence": 0.88
+    },
+    "risk": {
+      "riskScore": 0.45,
+      "urgencyLevel": "MEDIUM",
+      "features": {
+        "volatility": 0.5,
+        "regulatory": 0.4
+      },
+      "confidence": 0.85
+    },
+    "timestamp": 1731657600
+  },
+  {
+    "id": "673707d1e2b8a94f5c789abd",
+    "analysisId": "analysis-eth-upgrade-002",
+    "articleId": "article-eth-upgrade-2024-002",
+    "sentiment": {
+      "overallSentiment": 0.75,
+      "sentiment": "POSITIVE",
+      "confidence": 0.88,
+      "keyPhrases": ["promising results", "improvements", "transaction speed", "gas fees dropping"],
+      "reasoning": "Technical upgrade demonstrates clear improvements with measurable benefits",
+      "method": "stanford"
+    },
+    "cryptos": {
+      "entities": ["ethereum", "ETH"],
+      "method": "stanford",
+      "reasoning": "Extracted from article content",
+      "totalMentions": 8,
+      "avgConfidence": 0.92
+    },
+    "signals": {
+      "signals": [
+        {
+          "type": "PERCENTAGE_MOVE",
+          "value": "gas fees expected to drop by 30%",
+          "confidence": 0.85,
+          "position": 150
+        }
+      ],
+      "totalSignals": 1,
+      "avgConfidence": 0.85
+    },
+    "risk": {
+      "riskScore": 0.25,
+      "urgencyLevel": "LOW",
+      "features": {
+        "implementation": 0.3,
+        "adoption": 0.2
+      },
+      "confidence": 0.90
+    },
+    "timestamp": 1731571200
+  },
+  {
+    "id": "673707d1e2b8a94f5c789abe",
+    "analysisId": "analysis-defi-warning-003",
+    "articleId": "article-defi-warning-2024-003",
+    "sentiment": {
+      "overallSentiment": -0.65,
+      "sentiment": "NEGATIVE",
+      "confidence": 0.90,
+      "keyPhrases": ["security concerns", "vulnerability", "warning", "risks"],
+      "reasoning": "Article highlights security vulnerabilities and warns about DeFi risks",
+      "method": "stanford"
+    },
+    "cryptos": {
+      "entities": ["ethereum", "DeFi"],
+      "method": "stanford",
+      "reasoning": "Extracted from article content",
+      "totalMentions": 6,
+      "avgConfidence": 0.88
+    },
+    "signals": {
+      "signals": [
+        {
+          "type": "VOLUME_SPIKE",
+          "value": "security concerns causing volume spike",
+          "confidence": 0.87,
+          "position": 80
+        }
+      ],
+      "totalSignals": 1,
+      "avgConfidence": 0.87
+    },
+    "risk": {
+      "riskScore": 0.78,
+      "urgencyLevel": "HIGH",
+      "features": {
+        "security": 0.9,
+        "smartContract": 0.8,
+        "exploit": 0.7
+      },
+      "confidence": 0.92
+    },
+    "timestamp": 1731484800
+  },
+  {
+    "id": "673707d1e2b8a94f5c789abf",
+    "analysisId": "analysis-btc-regulation-004",
+    "articleId": "article-btc-regulation-2024-004",
+    "sentiment": {
+      "overallSentiment": 0.45,
+      "sentiment": "NEUTRAL",
+      "confidence": 0.75,
+      "keyPhrases": ["regulatory framework", "compliance", "discussion", "considerations"],
+      "reasoning": "Article presents balanced view of regulatory developments without strong bias",
+      "method": "stanford"
+    },
+    "cryptos": {
+      "entities": ["bitcoin", "BTC", "cryptocurrency"],
+      "method": "stanford",
+      "reasoning": "Extracted from article content",
+      "totalMentions": 7,
+      "avgConfidence": 0.85
+    },
+    "signals": {
+      "signals": [
+        {
+          "type": "ABSOLUTE",
+          "value": "regulatory framework under discussion",
+          "confidence": 0.70,
+          "position": 120
+        }
+      ],
+      "totalSignals": 1,
+      "avgConfidence": 0.70
+    },
+    "risk": {
+      "riskScore": 0.50,
+      "urgencyLevel": "MEDIUM",
+      "features": {
+        "regulatory": 0.6,
+        "compliance": 0.4
+      },
+      "confidence": 0.75
+    },
+    "timestamp": 1731398400
+  },
+  {
+    "id": "673707d1e2b8a94f5c789ac0",
+    "analysisId": "analysis-altcoin-season-005",
+    "articleId": "article-altcoin-season-2024-005",
+    "sentiment": {
+      "overallSentiment": 0.60,
+      "sentiment": "POSITIVE",
+      "confidence": 0.82,
+      "keyPhrases": ["altcoin season", "growth potential", "opportunities", "diversification"],
+      "reasoning": "Article discusses positive outlook for alternative cryptocurrencies",
+      "method": "stanford"
+    },
+    "cryptos": {
+      "entities": ["ethereum", "cardano", "solana", "polkadot"],
+      "method": "stanford",
+      "reasoning": "Extracted from article content",
+      "totalMentions": 10,
+      "avgConfidence": 0.82
+    },
+    "signals": {
+      "signals": [
+        {
+          "type": "PERCENTAGE_MOVE",
+          "value": "altcoins expected to rise by 15-25%",
+          "confidence": 0.78,
+          "position": 90
+        }
+      ],
+      "totalSignals": 1,
+      "avgConfidence": 0.78
+    },
+    "risk": {
+      "riskScore": 0.55,
+      "urgencyLevel": "MEDIUM",
+      "features": {
+        "volatility": 0.6,
+        "speculation": 0.5,
+        "liquidity": 0.55
+      },
+      "confidence": 0.80
+    },
+    "timestamp": 1731312000
+  }
+]
+

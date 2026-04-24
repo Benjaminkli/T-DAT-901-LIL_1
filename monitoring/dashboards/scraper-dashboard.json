@@ -1,0 +1,1368 @@
+{
+  "id": null,
+  "uid": "scraper-metrics",
+  "title": "🦀 Rust Scraper - CryptoViz",
+  "tags": ["scraper", "rust", "cryptoviz", "kafka", "mongodb"],
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 0,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "source",
+        "type": "query",
+        "datasource": "Prometheus",
+        "query": "label_values(scraper_articles_scraped_total, source)",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "refresh": 1
+      },
+      {
+        "name": "symbol",
+        "type": "query",
+        "datasource": "Prometheus",
+        "query": "label_values(scraper_market_data_sent_total, symbol)",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "refresh": 1
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "gridPos": { "h": 4, "w": 8, "x": 0, "y": 0 },
+      "type": "stat",
+      "title": "Total Articles Scraped",
+      "targets": [
+        {
+          "expr": "sum(scraper_articles_scraped_total{source=~\"$source\"})",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 10, "color": "yellow" },
+              { "value": 100, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "gridPos": { "h": 4, "w": 8, "x": 8, "y": 0 },
+      "type": "stat",
+      "title": "New Articles (Last Hour)",
+      "targets": [
+        {
+          "expr": "sum(increase(scraper_articles_new_total{source=~\"$source\"}[1h]))",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "gridPos": { "h": 4, "w": 8, "x": 16, "y": 0 },
+      "type": "stat",
+      "title": "Kafka Messages Sent",
+      "targets": [
+        {
+          "expr": "sum(scraper_kafka_messages_sent_total{source=~\"$source\"})",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "gridPos": { "h": 4, "w": 8, "x": 0, "y": 4 },
+      "type": "stat",
+      "title": "Redis Cache Hit Rate",
+      "targets": [
+        {
+          "expr": "(sum(scraper_http_cache_hits_total) / (sum(scraper_http_cache_hits_total) + sum(scraper_http_cache_misses_total))) * 100",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 50, "color": "yellow" },
+              { "value": 80, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 32,
+      "gridPos": { "h": 4, "w": 8, "x": 8, "y": 4 },
+      "type": "stat",
+      "title": "✅ Total Cache Hits",
+      "targets": [
+        {
+          "expr": "sum(scraper_http_cache_hits_total)",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "blue" },
+              { "value": 100, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 33,
+      "gridPos": { "h": 4, "w": 8, "x": 16, "y": 4 },
+      "type": "stat",
+      "title": "❌ Total Cache Misses",
+      "targets": [
+        {
+          "expr": "sum(scraper_http_cache_misses_total)",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "blue" },
+              { "value": 100, "color": "yellow" },
+              { "value": 1000, "color": "orange" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "type": "timeseries",
+      "title": "📰 Articles Scraped Rate (articles/sec)",
+      "targets": [
+        {
+          "expr": "rate(scraper_articles_scraped_total{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 20,
+            "spanNulls": true,
+            "pointSize": 5
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": ["mean", "max", "lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "type": "timeseries",
+      "title": "🆕 New Articles Rate (articles/sec)",
+      "targets": [
+        {
+          "expr": "rate(scraper_articles_new_total{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 20,
+            "spanNulls": true,
+            "pointSize": 5
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": ["mean", "max", "lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 16 },
+      "type": "timeseries",
+      "title": "⏱️ Fetch Duration (avg per source)",
+      "targets": [
+        {
+          "expr": "rate(scraper_fetch_duration_seconds_sum{source=~\"$source\"}[5m]) / rate(scraper_fetch_duration_seconds_count{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 15,
+            "spanNulls": true
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": ["mean", "max"]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 16 },
+      "type": "timeseries",
+      "title": "⚡ Parse Duration (avg per source)",
+      "targets": [
+        {
+          "expr": "rate(scraper_parse_duration_seconds_sum{source=~\"$source\"}[5m]) / rate(scraper_parse_duration_seconds_count{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 15,
+            "spanNulls": true
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": ["mean", "max"]
+        }
+      }
+    },
+    {
+      "id": 24,
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 23 },
+      "type": "stat",
+      "title": "✅ Scraper Success Rate (Last 5m)",
+      "targets": [
+        {
+          "expr": "(rate(scraper_success_total{source=~\"$source\"}[5m]) / (rate(scraper_success_total{source=~\"$source\"}[5m]) + rate(scraper_errors_total{source=~\"$source\"}[5m]))) * 100",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 90, "color": "yellow" },
+              { "value": 99, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value_and_name",
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 23 },
+      "type": "timeseries",
+      "title": "🔄 Total Cycle Duration (Fetch + Parse)",
+      "targets": [
+        {
+          "expr": "rate(scraper_cycle_duration_seconds_sum{source=~\"$source\"}[5m]) / rate(scraper_cycle_duration_seconds_count{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 20,
+            "spanNulls": true
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": ["mean", "max", "lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 30 },
+      "type": "timeseries",
+      "title": "💾 Redis Cache Hits vs Misses (HTTP/Browser)",
+      "targets": [
+        {
+          "expr": "rate(scraper_http_cache_hits_total[5m])",
+          "legendFormat": "Hits - {{type}}",
+          "refId": "A"
+        },
+        {
+          "expr": "rate(scraper_http_cache_misses_total[5m])",
+          "legendFormat": "Misses - {{type}}",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "spanNulls": false
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "list", "placement": "bottom" }
+      }
+    },
+    {
+      "id": 12,
+      "gridPos": { "h": 7, "w": 6, "x": 12, "y": 30 },
+      "type": "gauge",
+      "title": "Redis Cache Efficiency",
+      "targets": [
+        {
+          "expr": "(sum(scraper_http_cache_hits_total) / (sum(scraper_http_cache_hits_total) + sum(scraper_http_cache_misses_total))) * 100",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 50, "color": "yellow" },
+              { "value": 80, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "showThresholdLabels": true,
+        "showThresholdMarkers": true
+      }
+    },
+    {
+      "id": 31,
+      "gridPos": { "h": 7, "w": 6, "x": 18, "y": 30 },
+      "type": "piechart",
+      "title": "📊 Cache Hits by Type",
+      "targets": [
+        {
+          "expr": "scraper_http_cache_hits_total",
+          "legendFormat": "{{type}}",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": ["lastNotNull", "sum"]
+        },
+        "pieType": "donut",
+        "tooltip": { "mode": "single" }
+      }
+    },
+    {
+      "id": 13,
+      "gridPos": { "h": 7, "w": 6, "x": 0, "y": 44 },
+      "type": "piechart",
+      "title": "Articles Distribution by Source",
+      "targets": [
+        {
+          "expr": "scraper_articles_scraped_total{source=~\"$source\"}",
+          "legendFormat": "{{source}}",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": ["value", "percent"]
+        },
+        "pieType": "donut"
+      }
+    },
+    {
+      "id": 14,
+      "gridPos": { "h": 7, "w": 9, "x": 6, "y": 44 },
+      "type": "timeseries",
+      "title": "📤 Kafka Messages Sent Rate (messages/sec)",
+      "targets": [
+        {
+          "expr": "rate(scraper_kafka_messages_sent_total{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 20,
+            "spanNulls": true
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": ["mean", "max"]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "gridPos": { "h": 7, "w": 9, "x": 15, "y": 44 },
+      "type": "timeseries",
+      "title": "❌ Kafka Errors Rate (errors/sec)",
+      "targets": [
+        {
+          "expr": "rate(scraper_kafka_errors_total{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 100
+          },
+          "color": { "mode": "palette-classic" }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName" },
+            "properties": [
+              {
+                "id": "color",
+                "value": { "fixedColor": "red", "mode": "fixed" }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "list", "placement": "bottom" }
+      }
+    },
+    {
+      "id": 16,
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 51 },
+      "type": "table",
+      "title": "📋 Scraper Performance Summary",
+      "targets": [
+        {
+          "expr": "scraper_articles_scraped_total{source=~\"$source\"}",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        },
+        {
+          "expr": "scraper_articles_new_total{source=~\"$source\"}",
+          "format": "table",
+          "instant": true,
+          "refId": "B"
+        },
+        {
+          "expr": "rate(scraper_fetch_duration_seconds_sum{source=~\"$source\"}[5m]) / rate(scraper_fetch_duration_seconds_count{source=~\"$source\"}[5m])",
+          "format": "table",
+          "instant": true,
+          "refId": "C"
+        },
+        {
+          "expr": "rate(scraper_parse_duration_seconds_sum{source=~\"$source\"}[5m]) / rate(scraper_parse_duration_seconds_count{source=~\"$source\"}[5m])",
+          "format": "table",
+          "instant": true,
+          "refId": "D"
+        },
+        {
+          "expr": "scraper_kafka_messages_sent_total{source=~\"$source\"}",
+          "format": "table",
+          "instant": true,
+          "refId": "E"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "source",
+                "Value #A",
+                "Value #B",
+                "Value #C",
+                "Value #D",
+                "Value #E"
+              ]
+            }
+          }
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "source": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Value #A": {
+                "aggregations": ["lastNotNull"],
+                "operation": "aggregate"
+              },
+              "Value #B": {
+                "aggregations": ["lastNotNull"],
+                "operation": "aggregate"
+              },
+              "Value #C": {
+                "aggregations": ["lastNotNull"],
+                "operation": "aggregate"
+              },
+              "Value #D": {
+                "aggregations": ["lastNotNull"],
+                "operation": "aggregate"
+              },
+              "Value #E": {
+                "aggregations": ["lastNotNull"],
+                "operation": "aggregate"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "source": 0,
+              "Value #A (lastNotNull)": 1,
+              "Value #B (lastNotNull)": 2,
+              "Value #C (lastNotNull)": 3,
+              "Value #D (lastNotNull)": 4,
+              "Value #E (lastNotNull)": 5
+            },
+            "renameByName": {
+              "source": "Source",
+              "Value #A (lastNotNull)": "Total Articles",
+              "Value #B (lastNotNull)": "New Articles",
+              "Value #C (lastNotNull)": "Avg Fetch (s)",
+              "Value #D (lastNotNull)": "Avg Parse (s)",
+              "Value #E (lastNotNull)": "Kafka Messages"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Avg Fetch (s)" },
+            "properties": [
+              { "id": "unit", "value": "s" },
+              { "id": "decimals", "value": 2 },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "value": 0, "color": "green" },
+                    { "value": 5, "color": "yellow" },
+                    { "value": 15, "color": "red" }
+                  ]
+                }
+              },
+              { "id": "custom.displayMode", "value": "color-background" }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Avg Parse (s)" },
+            "properties": [
+              { "id": "unit", "value": "s" },
+              { "id": "decimals", "value": 3 },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "value": 0, "color": "green" },
+                    { "value": 0.5, "color": "yellow" },
+                    { "value": 2, "color": "red" }
+                  ]
+                }
+              },
+              { "id": "custom.displayMode", "value": "color-background" }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "sortBy": [{ "displayName": "Total Articles", "desc": true }]
+      }
+    },
+    {
+      "id": 17,
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 59 },
+      "type": "gauge",
+      "title": "📬 Channel Queue Saturation",
+      "targets": [
+        {
+          "expr": "scraper_channel_queue_size",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "max": 500,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "green" },
+              { "value": 300, "color": "yellow" },
+              { "value": 450, "color": "red" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "showThresholdLabels": true,
+        "showThresholdMarkers": true
+      }
+    },
+    {
+      "id": 18,
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 59 },
+      "type": "stat",
+      "title": "🏥 System Health Status",
+      "targets": [
+        {
+          "expr": "scraper_health_status{component=\"kafka\"}",
+          "legendFormat": "Kafka",
+          "refId": "A"
+        },
+        {
+          "expr": "scraper_health_status{component=\"mongodb\"}",
+          "legendFormat": "MongoDB",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": { "text": "Unhealthy", "color": "red" },
+                "1": { "text": "Healthy", "color": "green" }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 1, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "background",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 19,
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 59 },
+      "type": "timeseries",
+      "title": "🚦 Rate Limiter Hits",
+      "targets": [
+        {
+          "expr": "rate(scraper_rate_limit_hits{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "list", "placement": "bottom" }
+      }
+    },
+    {
+      "id": 20,
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 65 },
+      "type": "timeseries",
+      "title": "📨 Kafka Message Size (bytes)",
+      "targets": [
+        {
+          "expr": "rate(scraper_kafka_message_size_bytes_sum{source=~\"$source\"}[5m]) / rate(scraper_kafka_message_size_bytes_count{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}} - avg",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 15
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": ["mean", "max"]
+        }
+      }
+    },
+    {
+      "id": 21,
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 65 },
+      "type": "timeseries",
+      "title": "⚡ Kafka Send Latency",
+      "targets": [
+        {
+          "expr": "rate(scraper_kafka_send_duration_seconds_sum{source=~\"$source\"}[5m]) / rate(scraper_kafka_send_duration_seconds_count{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 15
+          },
+          "color": { "mode": "palette-classic" }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName" },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "value": 0, "color": "green" },
+                    { "value": 0.1, "color": "yellow" },
+                    { "value": 1.0, "color": "red" }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": ["mean", "max", "lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 72 },
+      "type": "timeseries",
+      "title": "🔄 Kafka Retry Attempts",
+      "targets": [
+        {
+          "expr": "rate(scraper_kafka_retry_total{source=~\"$source\"}[5m])",
+          "legendFormat": "{{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 100
+          },
+          "color": { "mode": "palette-classic" }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName" },
+            "properties": [
+              {
+                "id": "color",
+                "value": { "fixedColor": "orange", "mode": "fixed" }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": { "displayMode": "list", "placement": "bottom" }
+      }
+    },
+    {
+      "id": 23,
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 72 },
+      "type": "stat",
+      "title": "📊 Kafka Performance Summary",
+      "targets": [
+        {
+          "expr": "sum(rate(scraper_kafka_messages_sent_total[5m]))",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(rate(scraper_kafka_errors_total[5m]))",
+          "refId": "B"
+        },
+        {
+          "expr": "sum(rate(scraper_kafka_retry_total[5m]))",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "A" },
+            "properties": [
+              { "id": "displayName", "value": "Messages/sec" },
+              {
+                "id": "color",
+                "value": { "fixedColor": "green", "mode": "fixed" }
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "B" },
+            "properties": [
+              { "id": "displayName", "value": "Errors/sec" },
+              {
+                "id": "color",
+                "value": { "fixedColor": "red", "mode": "fixed" }
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "C" },
+            "properties": [
+              { "id": "displayName", "value": "Retries/sec" },
+              {
+                "id": "color",
+                "value": { "fixedColor": "orange", "mode": "fixed" }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 25,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 79 },
+      "type": "row",
+      "title": "📊 Market Data - Binance WebSocket",
+      "collapsed": false
+    },
+    {
+      "id": 26,
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 80 },
+      "type": "stat",
+      "title": "Total Market Data Sent",
+      "targets": [
+        {
+          "expr": "sum(scraper_market_data_sent_total{symbol=~\"$symbol\"})",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 10, "color": "yellow" },
+              { "value": 100, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 27,
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 80 },
+      "type": "stat",
+      "title": "Market Data Errors",
+      "targets": [
+        {
+          "expr": "sum(scraper_market_data_errors_total{symbol=~\"$symbol\"})",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "green" },
+              { "value": 1, "color": "yellow" },
+              { "value": 10, "color": "red" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 28,
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 80 },
+      "type": "stat",
+      "title": "Binance Connection Status",
+      "targets": [
+        {
+          "expr": "scraper_binance_connection_status",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": { "text": "Disconnected", "color": "red" },
+                "1": { "text": "Connected", "color": "green" }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 1, "color": "green" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "background",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 29,
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 80 },
+      "type": "stat",
+      "title": "Binance Reconnections",
+      "targets": [
+        {
+          "expr": "scraper_binance_reconnections_total",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": 0, "color": "green" },
+              { "value": 5, "color": "yellow" },
+              { "value": 20, "color": "red" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 30,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 84 },
+      "type": "timeseries",
+      "title": "📈 Market Data Sent Rate (per symbol)",
+      "targets": [
+        {
+          "expr": "rate(scraper_market_data_sent_total{symbol=~\"$symbol\"}[5m])",
+          "legendFormat": "{{symbol}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 20,
+            "spanNulls": true,
+            "pointSize": 5
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": ["mean", "max", "lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 34,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 84 },
+      "type": "timeseries",
+      "title": "❌ Market Data Errors Rate (per symbol)",
+      "targets": [
+        {
+          "expr": "rate(scraper_market_data_errors_total{symbol=~\"$symbol\"}[5m])",
+          "legendFormat": "{{symbol}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80
+          },
+          "color": { "mode": "palette-classic" }
+        }
+      },
+      "options": {
+        "tooltip": { "mode": "multi" },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": ["mean", "max", "lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 35,
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 92 },
+      "type": "piechart",
+      "title": "Market Data Distribution by Symbol",
+      "targets": [
+        {
+          "expr": "scraper_market_data_sent_total{symbol=~\"$symbol\"}",
+          "legendFormat": "{{symbol}}",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": ["value", "percent"]
+        },
+        "pieType": "donut"
+      }
+    },
+    {
+      "id": 36,
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 92 },
+      "type": "table",
+      "title": "📊 Market Data Summary by Symbol",
+      "targets": [
+        {
+          "expr": "scraper_market_data_sent_total{symbol=~\"$symbol\"}",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        },
+        {
+          "expr": "scraper_market_data_errors_total{symbol=~\"$symbol\"}",
+          "format": "table",
+          "instant": true,
+          "refId": "B"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": ["symbol", "Value #A", "Value #B"]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "symbol": "Symbol",
+              "Value #A": "Total Sent",
+              "Value #B": "Errors"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Errors" },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "value": 0, "color": "green" },
+                    { "value": 1, "color": "yellow" },
+                    { "value": 10, "color": "red" }
+                  ]
+                }
+              },
+              { "id": "custom.displayMode", "value": "color-background" }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "sortBy": [{ "displayName": "Total Sent", "desc": true }]
+      }
+    }
+  ]
+}

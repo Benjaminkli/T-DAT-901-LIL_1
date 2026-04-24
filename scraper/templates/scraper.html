@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{SCRAPER_NAME}} - Article JSON</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Courier New', monospace;
+        background: #0f0f23;
+        color: #e0e0e0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      h1 {
+        color: #667eea;
+        margin-bottom: 20px;
+      }
+      a {
+        color: #667eea;
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      #json-viewer {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 8px;
+        overflow-x: auto;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .json-formatted {
+        margin: 0;
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+      .json-key {
+        color: #9cdcfe;
+        font-weight: bold;
+      }
+      .json-string {
+        color: #ce9178;
+      }
+      .json-number {
+        color: #b5cea8;
+      }
+      .json-boolean {
+        color: #569cd6;
+      }
+      .json-null {
+        color: #569cd6;
+      }
+      .json-bracket {
+        color: #ffd700;
+        font-weight: bold;
+      }
+      .json-colon {
+        color: #d4d4d4;
+      }
+      .json-comma {
+        color: #d4d4d4;
+      }
+      .info-section {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 20px;
+      }
+      .info-row {
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .info-row:last-child {
+        margin-bottom: 0;
+      }
+      .label {
+        font-weight: bold;
+        color: #a8a8a8;
+        min-width: 100px;
+      }
+      .value {
+        color: #e0e0e0;
+      }
+      .source-link {
+        color: #667eea;
+        margin: 0;
+      }
+      .status-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.85em;
+        font-weight: bold;
+      }
+      .fetching {
+        background: rgba(59, 130, 246, 0.2);
+        color: #3b82f6;
+      }
+      .scraping {
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+      }
+      .ready {
+        background: rgba(34, 197, 94, 0.2);
+        color: #22c55e;
+      }
+      .error-fetching,
+      .error-parsing {
+        background: rgba(239, 68, 68, 0.2);
+        color: #ef4444;
+      }
+      .error-row {
+        border-top: 1px solid rgba(239, 68, 68, 0.3);
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+      .error-text {
+        color: #ef4444;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+      }
+      /* Hide article URL link if empty, show message instead */
+      .info-row[data-content=''] .article-url-link {
+        display: none;
+      }
+      .info-row:not([data-content='']) .no-article-url {
+        display: none;
+      }
+      /* Hide error row if no error */
+      .info-row.error-row[data-content=''] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="/">← Back to Dashboard</a>
+      <h1>📰 {{SCRAPER_NAME}} - Article JSON</h1>
+
+      <div class="info-section">
+        <div class="info-row">
+          <span class="label">Status:</span>
+          <span class="status-badge {{STATUS_CLASS}}">{{STATUS}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Source:</span>
+          <a href="{{SOURCE_URL}}" target="_blank" class="source-link"
+            >{{SOURCE_URL}}</a
+          >
+        </div>
+        <div class="info-row" data-content="{{ARTICLE_URL}}">
+          <span class="label">Article URL:</span>
+          <a
+            href="{{ARTICLE_URL}}"
+            target="_blank"
+            class="source-link article-url-link"
+            >{{ARTICLE_URL}}</a
+          >
+          <span class="value no-article-url" style="color: #888"
+            >No URL found in article</span
+          >
+        </div>
+        <div class="info-row">
+          <span class="label">Client Type:</span>
+          <span class="value">{{CLIENT_TYPE}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Stats:</span>
+          <span class="value">{{STATS}}</span>
+        </div>
+        <div class="info-row error-row" data-content="{{ERROR_MESSAGE}}">
+          <span class="label">Error:</span>
+          <span class="error-text">{{ERROR_MESSAGE}}</span>
+        </div>
+      </div>
+
+      <div id="json-viewer"></div>
+    </div>
+
+    <script>
+      const jsonData = {{JSON_CONTENT}};
+
+      function formatJSON(obj, indent = 0) {
+        const indentStr = '  '.repeat(indent);
+        const nextIndent = '  '.repeat(indent + 1);
+
+        if (obj === null) return '<span class="json-null">null</span>';
+        if (typeof obj === 'boolean')
+          return `<span class="json-boolean">${obj}</span>`;
+        if (typeof obj === 'number')
+          return `<span class="json-number">${obj}</span>`;
+        if (typeof obj === 'string')
+          return `<span class="json-string">"${escapeHtml(obj)}"</span>`;
+
+        if (Array.isArray(obj)) {
+          if (obj.length === 0) return '[]';
+          let html = '<span class="json-bracket">[</span>\n';
+          obj.forEach((item, i) => {
+            html += nextIndent + formatJSON(item, indent + 1);
+            if (i < obj.length - 1) html += '<span class="json-comma">,</span>';
+            html += '\n';
+          });
+          html += indentStr + '<span class="json-bracket">]</span>';
+          return html;
+        }
+
+        if (typeof obj === 'object') {
+          const keys = Object.keys(obj);
+          if (keys.length === 0) return '{}';
+          let html = '<span class="json-bracket">{</span>\n';
+          keys.forEach((key, i) => {
+            html +=
+              nextIndent +
+              `<span class="json-key">"${escapeHtml(key)}"</span><span class="json-colon">: </span>` +
+              formatJSON(obj[key], indent + 1);
+            if (i < keys.length - 1) html += '<span class="json-comma">,</span>';
+            html += '\n';
+          });
+          html += indentStr + '<span class="json-bracket">}</span>';
+          return html;
+        }
+
+        return String(obj);
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML
+          .replace(/\n/g, '\\n')
+          .replace(/\r/g, '\\r')
+          .replace(/\t/g, '\\t');
+      }
+
+      document.getElementById('json-viewer').innerHTML =
+        '<pre class="json-formatted">' + formatJSON(jsonData) + '</pre>';
+    </script>
+  </body>
+</html>

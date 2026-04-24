@@ -1,0 +1,162 @@
+stages:
+  - test
+  - build
+  - push
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ''
+  DOCKER_HOST: tcp://docker-dind.gitlab-runner.svc.cluster.local:2375
+  SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/cryptoviz
+  SPRING_DATA_MONGODB_DATABASE: cryptoviz
+  GIT_DEPTH: 0
+  GIT_STRATEGY: clone
+
+# ----------------------------
+# Tests
+# ----------------------------
+test_scraper:
+  stage: test
+  image: rust:latest
+  before_script:
+    - apt-get update && apt-get install -y cmake build-essential libssl-dev pkg-config
+  script:
+    - |
+      if [ -d ".cargo/registry" ] && [ "$(ls -A .cargo/registry 2>/dev/null)" ]; then
+        echo "🚀 Cache Cargo détecté! Utilisation du cache..."
+      else
+        echo "📦 Pas de cache Cargo trouvé. Téléchargement des dépendances..."
+      fi
+    - cd scraper
+    - cargo test --verbose -- --nocapture
+  variables:
+    CARGO_HOME: ${CI_PROJECT_DIR}/.cargo
+  cache:
+    key: scraper-cargo
+    paths:
+      - scraper/target
+      - .cargo/registry
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+test_backend:
+  stage: test
+  image: maven:3.9.9-eclipse-temurin-21
+  services:
+    - name: mongo:7
+      alias: mongo
+  script:
+    - |
+      if [ -d ".m2/repository" ] && [ "$(ls -A .m2/repository 2>/dev/null)" ]; then
+        echo "🚀 Cache Maven détecté! Utilisation du cache..."
+      else
+        echo "📦 Pas de cache Maven trouvé. Téléchargement des dépendances..."
+      fi
+    - cd cryptoviz-backend
+    - mvn clean test -Dspring.profiles.active=test
+  variables:
+    MAVEN_OPTS: '-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository'
+  cache:
+    key: maven
+    paths:
+      - .m2/repository
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+test_web:
+  stage: test
+  image: node:22
+  script:
+    - |
+      if [ -d "web-ui/node_modules" ] && [ "$(ls -A web-ui/node_modules 2>/dev/null)" ]; then
+        echo "🚀 Cache NPM détecté! Utilisation du cache..."
+      else
+        echo "📦 Pas de cache NPM trouvé. Téléchargement des dépendances..."
+      fi
+    - cd web-ui
+    - npm ci
+    - npm test
+  cache:
+    key:
+      files:
+        - web-ui/package-lock.json
+    paths:
+      - web-ui/node_modules
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+# ----------------------------
+# Build & Deploy
+# ----------------------------
+deploy_scraper:
+  stage: build
+  image: docker:27.4.0
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - docker build -f scraper/Dockerfile -t "${CI_REGISTRY_IMAGE}/scraper:latest" -t "${CI_REGISTRY_IMAGE}/scraper:${CI_PIPELINE_IID}" .
+    - docker push "${CI_REGISTRY_IMAGE}/scraper:latest"
+    - docker push "${CI_REGISTRY_IMAGE}/scraper:${CI_PIPELINE_IID}"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+  needs:
+    - test_scraper
+
+deploy_backend:
+  stage: build
+  image: docker:27.4.0
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - docker build -f cryptoviz-backend/Dockerfile -t "${CI_REGISTRY_IMAGE}/backend:latest" -t "${CI_REGISTRY_IMAGE}/backend:${CI_PIPELINE_IID}" .
+    - docker push "${CI_REGISTRY_IMAGE}/backend:latest"
+    - docker push "${CI_REGISTRY_IMAGE}/backend:${CI_PIPELINE_IID}"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+  needs:
+    - test_backend
+
+deploy_web:
+  stage: build
+  image: docker:27.4.0
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - docker build -f web-ui/Dockerfile -t "${CI_REGISTRY_IMAGE}/web-ui:latest" -t "${CI_REGISTRY_IMAGE}/web-ui:${CI_PIPELINE_IID}" .
+    - docker push "${CI_REGISTRY_IMAGE}/web-ui:latest"
+    - docker push "${CI_REGISTRY_IMAGE}/web-ui:${CI_PIPELINE_IID}"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+  needs:
+    - test_web
+
+# ----------------------------
+# Push to GitHub
+# ----------------------------
+push_to_github:
+  stage: push
+  image: alpine/git:latest
+  script:
+    - git config user.name "BryanFRD"
+    - git config user.email "bryanferrando59@gmail.com"
+    - git remote remove github || true
+    - git remote add github "https://${GITHUB_TOKEN}@github.com/EpitechMscProPromo2026/T-DAT-901-LIL_1.git"
+    - git push --force github HEAD:main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  needs:
+    - deploy_scraper
+    - deploy_backend
+    - deploy_web

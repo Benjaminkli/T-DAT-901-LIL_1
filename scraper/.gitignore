@@ -1,0 +1,9 @@
+/target/debug
+/target/release
+target
+
+**/*.rs.bk
+
+*.pdb
+
+**/mutants.out*/

@@ -1,0 +1,353 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ArticleCard Component Snapshot Testing should match snapshot with analysis 1`] = `
+<div>
+  <div
+    animate="[object Object]"
+    initial="[object Object]"
+    transition="[object Object]"
+    whilehover="[object Object]"
+  >
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm hover:shadow-lg transition-all duration-300 hover:border-blue-500/50 overflow-hidden"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="flex items-start justify-between gap-4"
+        >
+          <div
+            class="flex-1 space-y-2"
+          >
+            <div
+              class="flex items-center gap-2 flex-wrap"
+            >
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground border-blue-500/30 bg-blue-500/10"
+                data-slot="badge"
+              >
+                CryptoNews
+              </span>
+              <span
+                class="text-xs text-muted-foreground"
+              >
+                01 Jan 2024 13:00
+              </span>
+            </div>
+            <div
+              class="font-semibold text-lg line-clamp-2"
+              data-slot="card-title"
+            >
+              <a
+                class="hover:text-blue-500 transition-colors flex items-center gap-2 group"
+                href="https://example.com/article"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Bitcoin Reaches New Heights
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-external-link w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M15 3h6v6"
+                  />
+                  <path
+                    d="M10 14 21 3"
+                  />
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  />
+                </svg>
+              </a>
+            </div>
+            <div
+              class="text-muted-foreground text-sm line-clamp-3"
+              data-slot="card-description"
+            >
+              Bitcoin has reached an all-time high today.
+            </div>
+          </div>
+          <img
+            alt="Bitcoin Reaches New Heights"
+            class="w-24 h-24 object-cover rounded-md"
+            src="https://example.com/image.jpg"
+            transition="[object Object]"
+            whilehover="[object Object]"
+          />
+        </div>
+      </div>
+      <div
+        class="px-6"
+        data-slot="card-content"
+      >
+        <div
+          class="space-y-3"
+        >
+          <div
+            class="flex items-center gap-2 flex-wrap"
+          >
+            <div
+              animate="[object Object]"
+              initial="[object Object]"
+              transition="[object Object]"
+            >
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90 text-xs"
+                data-slot="badge"
+              >
+                bitcoin
+              </span>
+            </div>
+            <div
+              animate="[object Object]"
+              initial="[object Object]"
+              transition="[object Object]"
+            >
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90 text-xs"
+                data-slot="badge"
+              >
+                cryptocurrency
+              </span>
+            </div>
+            <div
+              animate="[object Object]"
+              initial="[object Object]"
+              transition="[object Object]"
+            >
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90 text-xs"
+                data-slot="badge"
+              >
+                market
+              </span>
+            </div>
+          </div>
+          <div
+            animate="[object Object]"
+            class="flex items-center gap-3 pt-2 border-t flex-wrap"
+            initial="[object Object]"
+            transition="[object Object]"
+          >
+            <div
+              class="flex items-center gap-2"
+            >
+              <span
+                class="text-sm font-medium"
+              >
+                Sentiment:
+              </span>
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent [a&]:hover:bg-primary/90 text-green-600 bg-green-100 dark:bg-green-950 dark:text-green-400"
+                data-slot="badge"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-trending-up w-3 h-3 mr-1"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16 7h6v6"
+                  />
+                  <path
+                    d="m22 7-8.5 8.5-5-5L2 17"
+                  />
+                </svg>
+                POSITIVE
+                 
+                85.0
+                %
+              </span>
+            </div>
+            <div
+              class="flex items-center gap-2"
+            >
+              <span
+                class="text-sm font-medium"
+              >
+                Risk:
+              </span>
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent [a&]:hover:bg-primary/90 text-orange-700 bg-orange-200 dark:bg-orange-950 dark:text-orange-300"
+                data-slot="badge"
+              >
+                HIGH
+              </span>
+            </div>
+            <button
+              class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:cursor-pointer border bg-background shadow-xs hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5 ml-auto hover:bg-blue-500/10 hover:border-blue-500/50 transition-colors"
+              data-slot="button"
+            >
+              View Analysis
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ArticleCard Component Snapshot Testing should match snapshot without analysis 1`] = `
+<div>
+  <div
+    animate="[object Object]"
+    initial="[object Object]"
+    transition="[object Object]"
+    whilehover="[object Object]"
+  >
+    <div
+      class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm hover:shadow-lg transition-all duration-300 hover:border-blue-500/50 overflow-hidden"
+      data-slot="card"
+    >
+      <div
+        class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+        data-slot="card-header"
+      >
+        <div
+          class="flex items-start justify-between gap-4"
+        >
+          <div
+            class="flex-1 space-y-2"
+          >
+            <div
+              class="flex items-center gap-2 flex-wrap"
+            >
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground border-blue-500/30 bg-blue-500/10"
+                data-slot="badge"
+              >
+                CryptoNews
+              </span>
+              <span
+                class="text-xs text-muted-foreground"
+              >
+                01 Jan 2024 13:00
+              </span>
+            </div>
+            <div
+              class="font-semibold text-lg line-clamp-2"
+              data-slot="card-title"
+            >
+              <a
+                class="hover:text-blue-500 transition-colors flex items-center gap-2 group"
+                href="https://example.com/article"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Bitcoin Reaches New Heights
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-external-link w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M15 3h6v6"
+                  />
+                  <path
+                    d="M10 14 21 3"
+                  />
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  />
+                </svg>
+              </a>
+            </div>
+            <div
+              class="text-muted-foreground text-sm line-clamp-3"
+              data-slot="card-description"
+            >
+              Bitcoin has reached an all-time high today.
+            </div>
+          </div>
+          <img
+            alt="Bitcoin Reaches New Heights"
+            class="w-24 h-24 object-cover rounded-md"
+            src="https://example.com/image.jpg"
+            transition="[object Object]"
+            whilehover="[object Object]"
+          />
+        </div>
+      </div>
+      <div
+        class="px-6"
+        data-slot="card-content"
+      >
+        <div
+          class="space-y-3"
+        >
+          <div
+            class="flex items-center gap-2 flex-wrap"
+          >
+            <div
+              animate="[object Object]"
+              initial="[object Object]"
+              transition="[object Object]"
+            >
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90 text-xs"
+                data-slot="badge"
+              >
+                bitcoin
+              </span>
+            </div>
+            <div
+              animate="[object Object]"
+              initial="[object Object]"
+              transition="[object Object]"
+            >
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90 text-xs"
+                data-slot="badge"
+              >
+                cryptocurrency
+              </span>
+            </div>
+            <div
+              animate="[object Object]"
+              initial="[object Object]"
+              transition="[object Object]"
+            >
+              <span
+                class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90 text-xs"
+                data-slot="badge"
+              >
+                market
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

@@ -1,0 +1,21 @@
+# Configuration Cargo pour le hot reload optimisé
+
+[build]
+# Compilation incrémentale activée (plus rapide)
+incremental = true
+
+# Utilise tous les cores CPU disponibles
+jobs = -1
+
+[target.x86_64-pc-windows-msvc]
+# Linker plus rapide sur Windows
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+# Configuration pour le développement
+[profile.dev]
+# Désactive l'optimisation pour compilation plus rapide
+opt-level = 0
+# Active le debug complet
+debug = true
+# Compilation incrémentale
+incremental = true

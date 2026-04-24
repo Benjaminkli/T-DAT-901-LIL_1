@@ -1,0 +1,438 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "create-articles-collection",
+        "author": "azoulux",
+        "comment": "Create articles collection with essential indexes",
+        "changes": [
+          {
+            "createCollection": {
+              "collectionName": "articles"
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": {
+                "$rawJson": {
+                  "articleId": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "unique": true,
+                  "name": "articleId_unique"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": {
+                "$rawJson": {
+                  "publishedAt": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "publishedAt_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": {
+                "$rawJson": {
+                  "source": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "source_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "articles",
+              "keys": {
+                "$rawJson": {
+                  "contentHash": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "contentHash_idx"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "create-market-alerts-collection",
+        "author": "azoulux",
+        "comment": "Create market_alerts collection with performance indexes",
+        "changes": [
+          {
+            "createCollection": {
+              "collectionName": "market_alerts"
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_alerts",
+              "keys": {
+                "$rawJson": {
+                  "alertId": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "unique": true,
+                  "name": "alertId_unique"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_alerts",
+              "keys": {
+                "$rawJson": {
+                  "type": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "type_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_alerts",
+              "keys": {
+                "$rawJson": {
+                  "cryptoSymbol": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "cryptoSymbol_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_alerts",
+              "keys": {
+                "$rawJson": {
+                  "createdAt": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "createdAt_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_alerts",
+              "keys": {
+                "$rawJson": {
+                  "isActive": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "isActive_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "market_alerts",
+              "keys": {
+                "$rawJson": {
+                  "urgencyLevel": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "urgencyLevel_idx"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "create-quick-analysis-collection",
+        "author": "azoulux",
+        "comment": "Create quick_analysis collection with query optimization indexes",
+        "changes": [
+          {
+            "createCollection": {
+              "collectionName": "quick_analysis"
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "quick_analysis",
+              "keys": {
+                "$rawJson": {
+                  "articleId": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "articleId_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "quick_analysis",
+              "keys": {
+                "$rawJson": {
+                  "publishedAt": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "publishedAt_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "quick_analysis",
+              "keys": {
+                "$rawJson": {
+                  "marketSentiment": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "marketSentiment_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "quick_analysis",
+              "keys": {
+                "$rawJson": {
+                  "urgencyLevel": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "urgencyLevel_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "quick_analysis",
+              "keys": {
+                "$rawJson": {
+                  "riskScore": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "riskScore_idx"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "create-deep-analysis-collection",
+        "author": "azoulux",
+        "comment": "Create deep_analysis collection with comprehensive indexes",
+        "changes": [
+          {
+            "createCollection": {
+              "collectionName": "deep_analysis"
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "analysisId": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "unique": true,
+                  "name": "analysisId_unique"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "articleId": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "articleId_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "publishedAt": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "publishedAt_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "analyzedAt": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "analyzedAt_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "overallSentiment": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "overallSentiment_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "overallTrend": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "overallTrend_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "estimatedImpact": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "estimatedImpact_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "volatilityScore": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "volatilityScore_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "influenceScore": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "influenceScore_idx"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "deep_analysis",
+              "keys": {
+                "$rawJson": {
+                  "anomalyScore": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "anomalyScore_idx"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

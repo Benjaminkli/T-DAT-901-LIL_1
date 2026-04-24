@@ -1,0 +1,519 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`LatestArticles Component Snapshot Tests should match snapshot with Live badge 1`] = `
+<div>
+  <div
+    class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+    data-slot="card"
+  >
+    <div
+      class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+      data-slot="card-header"
+    >
+      <div
+        class="font-semibold flex items-center gap-2 text-lg"
+        data-slot="card-title"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-file-text w-5 h-5 text-blue-400"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+          />
+          <path
+            d="M14 2v4a2 2 0 0 0 2 2h4"
+          />
+          <path
+            d="M10 9H8"
+          />
+          <path
+            d="M16 13H8"
+          />
+          <path
+            d="M16 17H8"
+          />
+        </svg>
+        Latest Articles
+        <span
+          class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden [a&]:hover:bg-accent [a&]:hover:text-accent-foreground ml-auto border-green-500/30 text-green-400"
+          data-slot="badge"
+        >
+          <span
+            class="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-1"
+          />
+          Live
+        </span>
+      </div>
+    </div>
+    <div
+      class="px-6"
+      data-slot="card-content"
+    >
+      <div
+        class="space-y-3"
+      >
+        <div
+          class="p-4 rounded-lg border space-y-2"
+        >
+          <div
+            class="bg-accent animate-pulse rounded-md h-4 w-full"
+            data-slot="skeleton"
+          />
+          <div
+            class="bg-accent animate-pulse rounded-md h-3 w-3/4"
+            data-slot="skeleton"
+          />
+          <div
+            class="bg-accent animate-pulse rounded-md h-3 w-1/2"
+            data-slot="skeleton"
+          />
+        </div>
+        <div
+          class="p-4 rounded-lg border space-y-2"
+        >
+          <div
+            class="bg-accent animate-pulse rounded-md h-4 w-full"
+            data-slot="skeleton"
+          />
+          <div
+            class="bg-accent animate-pulse rounded-md h-3 w-3/4"
+            data-slot="skeleton"
+          />
+          <div
+            class="bg-accent animate-pulse rounded-md h-3 w-1/2"
+            data-slot="skeleton"
+          />
+        </div>
+        <div
+          class="p-4 rounded-lg border space-y-2"
+        >
+          <div
+            class="bg-accent animate-pulse rounded-md h-4 w-full"
+            data-slot="skeleton"
+          />
+          <div
+            class="bg-accent animate-pulse rounded-md h-3 w-3/4"
+            data-slot="skeleton"
+          />
+          <div
+            class="bg-accent animate-pulse rounded-md h-3 w-1/2"
+            data-slot="skeleton"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`LatestArticles Component Snapshot Tests should match snapshot with articles 1`] = `
+<div>
+  <div
+    class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+    data-slot="card"
+  >
+    <div
+      class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+      data-slot="card-header"
+    >
+      <div
+        class="font-semibold flex items-center gap-2 text-lg"
+        data-slot="card-title"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-file-text w-5 h-5 text-blue-400"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+          />
+          <path
+            d="M14 2v4a2 2 0 0 0 2 2h4"
+          />
+          <path
+            d="M10 9H8"
+          />
+          <path
+            d="M16 13H8"
+          />
+          <path
+            d="M16 17H8"
+          />
+        </svg>
+        Latest Articles
+      </div>
+    </div>
+    <div
+      class="px-6"
+      data-slot="card-content"
+    >
+      <div
+        class="relative h-[400px] lg:pr-4"
+        data-slot="scroll-area"
+        dir="ltr"
+        style="position: relative; --radix-scroll-area-corner-width: 0px; --radix-scroll-area-corner-height: 0px;"
+      >
+        <style>
+          [data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-webkit-scrollbar{display:none}
+        </style>
+        <div
+          class="focus-visible:ring-ring/50 size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1"
+          data-radix-scroll-area-viewport=""
+          data-slot="scroll-area-viewport"
+          style="overflow-x: hidden; overflow-y: scroll;"
+        >
+          <div
+            style="min-width: 100%; display: table;"
+          >
+            <div
+              class="space-y-3"
+            >
+              <div
+                class="group p-4 rounded-lg border border-border/50 hover:border-blue-500/50 transition-all hover:bg-blue-950/10 space-y-2"
+              >
+                <div
+                  class="flex items-start justify-between gap-2"
+                >
+                  <h4
+                    class="font-semibold text-sm line-clamp-2 group-hover:text-blue-400 transition-colors"
+                  >
+                    Bitcoin Reaches New All-Time High
+                  </h4>
+                  <a
+                    aria-label="Open article in new tab"
+                    class="shrink-0 text-muted-foreground hover:text-blue-400 transition-colors"
+                    href="https://example.com/article-1"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-external-link w-4 h-4"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M15 3h6v6"
+                      />
+                      <path
+                        d="M10 14 21 3"
+                      />
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                      />
+                    </svg>
+                  </a>
+                </div>
+                <p
+                  class="text-xs text-muted-foreground line-clamp-2"
+                >
+                  Bitcoin has reached a new all-time high of $50,000.
+                </p>
+                <div
+                  class="flex items-center justify-between gap-2"
+                >
+                  <div
+                    class="flex items-center gap-1 flex-wrap"
+                  >
+                    <span
+                      class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden [a&]:hover:bg-accent [a&]:hover:text-accent-foreground text-xs border-blue-500/30 text-blue-400"
+                      data-slot="badge"
+                    >
+                      BTC
+                    </span>
+                    <span
+                      class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden [a&]:hover:bg-accent [a&]:hover:text-accent-foreground text-xs border-blue-500/30 text-blue-400"
+                      data-slot="badge"
+                    >
+                      ETH
+                    </span>
+                    <span
+                      class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden [a&]:hover:bg-accent [a&]:hover:text-accent-foreground text-xs border-blue-500/30 text-blue-400"
+                      data-slot="badge"
+                    >
+                      SOL
+                    </span>
+                    <span
+                      class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground text-xs"
+                      data-slot="badge"
+                    >
+                      +
+                      2
+                    </span>
+                  </div>
+                  <span
+                    class="text-xs text-muted-foreground whitespace-nowrap"
+                  >
+                    01/01 12:00
+                  </span>
+                </div>
+              </div>
+              <div
+                class="group p-4 rounded-lg border border-border/50 hover:border-blue-500/50 transition-all hover:bg-blue-950/10 space-y-2"
+              >
+                <div
+                  class="flex items-start justify-between gap-2"
+                >
+                  <h4
+                    class="font-semibold text-sm line-clamp-2 group-hover:text-blue-400 transition-colors"
+                  >
+                    Ethereum 2.0 Update Coming Soon
+                  </h4>
+                  <a
+                    aria-label="Open article in new tab"
+                    class="shrink-0 text-muted-foreground hover:text-blue-400 transition-colors"
+                    href="https://example.com/article-2"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-external-link w-4 h-4"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M15 3h6v6"
+                      />
+                      <path
+                        d="M10 14 21 3"
+                      />
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                      />
+                    </svg>
+                  </a>
+                </div>
+                <p
+                  class="text-xs text-muted-foreground line-clamp-2"
+                >
+                  The Ethereum 2.0 update is expected to launch next month.
+                </p>
+                <div
+                  class="flex items-center justify-between gap-2"
+                >
+                  <div
+                    class="flex items-center gap-1 flex-wrap"
+                  >
+                    <span
+                      class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden [a&]:hover:bg-accent [a&]:hover:text-accent-foreground text-xs border-blue-500/30 text-blue-400"
+                      data-slot="badge"
+                    >
+                      ETH
+                    </span>
+                  </div>
+                  <span
+                    class="text-xs text-muted-foreground whitespace-nowrap"
+                  >
+                    01/01 12:00
+                  </span>
+                </div>
+              </div>
+              <div
+                class="group p-4 rounded-lg border border-border/50 hover:border-blue-500/50 transition-all hover:bg-blue-950/10 space-y-2"
+              >
+                <div
+                  class="flex items-start justify-between gap-2"
+                >
+                  <h4
+                    class="font-semibold text-sm line-clamp-2 group-hover:text-blue-400 transition-colors"
+                  >
+                    Crypto Market Analysis
+                  </h4>
+                  <a
+                    aria-label="Open article in new tab"
+                    class="shrink-0 text-muted-foreground hover:text-blue-400 transition-colors"
+                    href="https://example.com/article-3"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-external-link w-4 h-4"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M15 3h6v6"
+                      />
+                      <path
+                        d="M10 14 21 3"
+                      />
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                      />
+                    </svg>
+                  </a>
+                </div>
+                <p
+                  class="text-xs text-muted-foreground line-clamp-2"
+                >
+                  A comprehensive analysis of the crypto market trends.
+                </p>
+                <div
+                  class="flex items-center justify-between gap-2"
+                >
+                  <div
+                    class="flex items-center gap-1 flex-wrap"
+                  >
+                    <span
+                      class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden [a&]:hover:bg-accent [a&]:hover:text-accent-foreground text-xs border-blue-500/30 text-blue-400"
+                      data-slot="badge"
+                    >
+                      BTC
+                    </span>
+                    <span
+                      class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden [a&]:hover:bg-accent [a&]:hover:text-accent-foreground text-xs border-blue-500/30 text-blue-400"
+                      data-slot="badge"
+                    >
+                      ETH
+                    </span>
+                  </div>
+                  <span
+                    class="text-xs text-muted-foreground whitespace-nowrap"
+                  >
+                    01/01 12:00
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`LatestArticles Component Snapshot Tests should match snapshot with empty state 1`] = `
+<div>
+  <div
+    class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm"
+    data-slot="card"
+  >
+    <div
+      class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6"
+      data-slot="card-header"
+    >
+      <div
+        class="font-semibold flex items-center gap-2 text-lg"
+        data-slot="card-title"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-file-text w-5 h-5 text-blue-400"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+          />
+          <path
+            d="M14 2v4a2 2 0 0 0 2 2h4"
+          />
+          <path
+            d="M10 9H8"
+          />
+          <path
+            d="M16 13H8"
+          />
+          <path
+            d="M16 17H8"
+          />
+        </svg>
+        Latest Articles
+      </div>
+    </div>
+    <div
+      class="px-6"
+      data-slot="card-content"
+    >
+      <div
+        class="text-center py-8 text-muted-foreground"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-file-text w-12 h-12 mx-auto mb-2 opacity-50"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+          />
+          <path
+            d="M14 2v4a2 2 0 0 0 2 2h4"
+          />
+          <path
+            d="M10 9H8"
+          />
+          <path
+            d="M16 13H8"
+          />
+          <path
+            d="M16 17H8"
+          />
+        </svg>
+        <p
+          class="text-sm"
+        >
+          No articles available
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;

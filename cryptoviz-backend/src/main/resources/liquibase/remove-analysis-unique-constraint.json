@@ -1,0 +1,44 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "remove-unique-constraint-articleId-analysis-2025-11-13",
+        "author": "azoulux",
+        "comment": "Remove unique constraint on articleId in analysis collection to allow multiple analyses per article",
+        "preConditions": [
+          {
+            "onFail": "MARK_RAN"
+          }
+        ],
+        "changes": [
+          {
+            "runCommand": {
+              "command": {
+                "$rawJson": {
+                  "dropIndexes": "analysis",
+                  "index": "articleId_unique_analysis"
+                }
+              }
+            }
+          },
+          {
+            "createIndex": {
+              "collectionName": "analysis",
+              "keys": {
+                "$rawJson": {
+                  "articleId": 1
+                }
+              },
+              "options": {
+                "$rawJson": {
+                  "name": "articleId_idx",
+                  "unique": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'cryptoviz-monitor'
+
+scrape_configs:
+  # Scraper Rust metrics
+  - job_name: 'scraper'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['scraper:9090']
+    metrics_path: '/metrics'
+
+  # Backend Java Spring Boot metrics
+  - job_name: 'backend'
+    static_configs:
+      - targets: ['backend:8080']
+    metrics_path: '/actuator/prometheus'
+
+  # Kafka Exporter - Kafka cluster metrics
+  - job_name: 'kafka-exporter'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['kafka-exporter:9308']
+    metrics_path: '/metrics'
+
+  # Redis Exporter - Redis cache metrics
+  - job_name: 'redis-exporter'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['redis-exporter:9121']
+    metrics_path: '/metrics'
+
+  # MongoDB Exporter - MongoDB database metrics
+  - job_name: 'mongodb-exporter'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['mongodb-exporter:9216']
+    metrics_path: '/metrics'
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
